@@ -45,11 +45,11 @@
         <p class="auth-toggle">
             @if (isSignUp)
             {
-                <span>Already have an account? <a href="/account">Sign in</a></span>
+                <span>Already have an account? <a href="account">Sign in</a></span>
             }
             else
             {
-                <span>New here? <a href="/account?mode=signup">Sign up</a></span>
+                <span>New here? <a href="account?mode=signup">Sign up</a></span>
             }
         </p>
     </div>
@@ -79,13 +79,13 @@
             : email.Split('@')[0];
 
         Auth.SignIn(displayName, email);
-        Nav.NavigateTo("/");
+        Nav.NavigateTo("");
     }
 
     private void SignInWithGoogle()
     {
         // Demo Google sign-in; replace with NavigationManager.NavigateTo("/auth/google-login", forceLoad: true) for real OAuth
         Auth.SignIn("Google User", "user@gmail.com");
-        Nav.NavigateTo("/");
+        Nav.NavigateTo("");
     }
 }

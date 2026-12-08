@@ -92,7 +92,7 @@
                     Select &amp; book from @results.Count search result@(results.Count == 1 ? "" : "s") @(string.IsNullOrWhiteSpace(City) ? "" : $"matching \"{City}\"")
                     @if (!string.IsNullOrWhiteSpace(City))
                     {
-                        <span> · <a href="/hotels">Show all hotels</a></span>
+                        <span> · <a href="hotels">Show all hotels</a></span>
                     }
                 </p>
             </div>
@@ -117,7 +117,7 @@
         @if (results.Count == 0)
         {
             <div class="empty-results">
-                <p>No hotels matched your filters. Try increasing your budget or <a href="/hotels">resetting filters</a>.</p>
+                <p>No hotels matched your filters. Try increasing your budget or <a href="hotels">resetting filters</a>.</p>
             </div>
         }
         else
@@ -203,7 +203,7 @@
     private void RunSearch()
     {
         var query = string.IsNullOrWhiteSpace(searchInput) ? "" : $"?city={Uri.EscapeDataString(searchInput)}";
-        Nav.NavigateTo($"/hotels{query}");
+        Nav.NavigateTo($"hotels{query}");
     }
 
     private void ToggleAmenity(string amenity)

@@ -83,5 +83,9 @@ public class HotelService
     _hotels.FirstOrDefault(h => h.Id == id);
 
 public List<Hotel> GetNearbyHotels(string city, int excludeId) =>
-    _hotels.Where(h => h.City == city && h.Id != excludeId).Take(4).ToList();
+    _hotels
+        .Where(h => h.Id != excludeId)
+        .OrderByDescending(h => h.City == city)
+        .Take(12)
+        .ToList();
 }

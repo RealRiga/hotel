@@ -82,7 +82,7 @@
         searchQuery = value;
         suggestedHotels = [];
         suggestedLocations = [];
-        Nav.NavigateTo($"/hotels?city={Uri.EscapeDataString(value)}");
+        Nav.NavigateTo($"hotels?city={Uri.EscapeDataString(value)}");
     }
 
     private void HandleSearch()
@@ -90,6 +90,6 @@
         suggestedHotels = [];
         suggestedLocations = [];
         var query = string.IsNullOrWhiteSpace(searchQuery) ? "" : $"?city={Uri.EscapeDataString(searchQuery)}";
-        Nav.NavigateTo($"/hotels{query}");
+        Nav.NavigateTo($"hotels{query}");
     }
 }

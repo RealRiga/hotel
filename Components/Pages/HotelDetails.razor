@@ -7,7 +7,7 @@
     <section class="container" style="padding: 64px 16px; text-align: center;">
         <h1>Hotel not found</h1>
         <p style="margin: 12px 0;">We couldn't find the hotel you're looking for.</p>
-        <a href="/hotels" style="color: var(--primary); font-weight: 700;">Browse all hotels</a>
+        <a href="hotels" style="color: var(--primary); font-weight: 700;">Browse all hotels</a>
     </section>
 }
 else
@@ -15,11 +15,11 @@ else
     <div class="breadcrumb-bar">
         <div class="container breadcrumb-inner">
             <div>
-                <a href="/">Home</a> &rsaquo;
-                <a href="/hotels?city=@hotel.City">@hotel.City hotels</a> &rsaquo;
+                <a href="">Home</a> &rsaquo;
+                <a href="hotels?city=@hotel.City">@hotel.City hotels</a> &rsaquo;
                 <span>@hotel.Name</span>
             </div>
-            <a href="/hotels?city=@hotel.City" class="view-recommended">View top recommended Hotels in @hotel.City</a>
+            <a href="hotels?city=@hotel.City" class="view-recommended">View top recommended Hotels in @hotel.City</a>
         </div>
     </div>
 
@@ -39,11 +39,25 @@ else
     </section>
 
     <div class="container gallery-strip">
-        <img src="@hotel.ImageUrl" alt="@hotel.Name" />
-        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600" alt="Room interior" />
-        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600" alt="Hotel exterior" />
-        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600" alt="Swimming pool" />
+        @for (int i = 0; i < galleryImages.Count; i++)
+        {
+            var idx = i;
+            <img src="@galleryImages[idx]" alt="@hotel.Name photo @(idx + 1)" class="gallery-thumb" @onclick="() => OpenLightbox(idx)" />
+        }
     </div>
+
+    @if (lightboxIndex is int activeIdx)
+    {
+        <div class="lightbox-backdrop" @onclick="CloseLightbox">
+            <div class="lightbox-content" @onclick:stopPropagation="true">
+                <button type="button" class="lightbox-close" @onclick="CloseLightbox" aria-label="Close">&times;</button>
+                <button type="button" class="lightbox-nav prev" @onclick="PrevImage" aria-label="Previous image">&#8249;</button>
+                <img src="@galleryImages[activeIdx]" alt="@hotel.Name" />
+                <button type="button" class="lightbox-nav next" @onclick="NextImage" aria-label="Next image">&#8250;</button>
+                <div class="lightbox-counter">@(activeIdx + 1) / @galleryImages.Count</div>
+            </div>
+        </div>
+    }
 
     <section class="container detail-grid">
         <div class="detail-left">
@@ -153,14 +167,36 @@ else
         </div>
 
         <div class="review-item">
-            <strong>Beautiful stay</strong>
-            <small>by Miss. Mercy</small>
-            <p>@hotel.Name has always been a great place with awesome customer service, nice meals, and constant power supply.</p>
+            <div class="review-main">
+                <strong>Beautiful stay</strong>
+                <small>by Miss. Mercy</small>
+                <p>@hotel.Name has always been a great place with awesome customer service, nice meals, and constant power supply.</p>
+            </div>
+            <div class="review-badge-col">
+                <span class="review-label">Very Good</span>
+                <span class="review-num good">8</span>
+            </div>
         </div>
         <div class="review-item">
-            <strong>Nice Stay</strong>
-            <small>by Mr. Timothy</small>
-            <p>Very comfortable rooms, helpful staff, and smooth check-in. Looking forward to coming back.</p>
+            <div class="review-main">
+                <strong>Nice Stay</strong>
+                <small>by Mr. Timothy</small>
+                <p>Very comfortable rooms, helpful staff, and smooth check-in. Looking forward to coming back.</p>
+            </div>
+            <div class="review-badge-col">
+                <span class="review-label">Good</span>
+                <span class="review-num avg">7</span>
+            </div>
+        </div>
+
+        <div class="reviews-more">
+            <a href="hotel/@hotel.Id">Show all @(Math.Max(12, hotel.LikesCount / 4)) reviews</a>
+        </div>
+
+        <div class="contact-hotel-box">
+            <h3>Contact @hotel.Name</h3>
+            <p><i class="fa-solid fa-envelope"></i> reservations@hotels.ng</p>
+            <p><i class="fa-brands fa-whatsapp"></i> +234 814 880 8800, +234 700 880 8800</p>
         </div>
     </section>
 
@@ -168,24 +204,60 @@ else
     {
         <section class="container detail-section">
             <div class="nearby-header">
-                <h2>Nearby Hotels to @hotel.Name</h2>
-                <a href="/hotels?city=@hotel.City">View other hotels in @hotel.City</a>
+                <h2>Nearby Hotels to @hotel.Name in @hotel.Area</h2>
+                <a href="hotels?city=@hotel.City">View other hotels in @hotel.City</a>
             </div>
-            <div class="nearby-grid">
-                @foreach (var nearby in nearbyHotels)
+            <div class="nearby-carousel">
+                @if (nearbyOffset > 0)
                 {
-                    <a href="/hotel/@nearby.Id" class="nearby-card">
-                        <img src="@nearby.ImageUrl" alt="@nearby.Name" />
-                        <div class="nearby-body">
-                            <h4>@nearby.Name</h4>
-                            <p>@nearby.Area</p>
-                            <div class="nearby-footer">
-                                <strong>₦@nearby.PricePerNight.ToString("N0")</strong>
-                                <span class="nearby-btn">Book Now</span>
-                            </div>
-                        </div>
-                    </a>
+                    <button type="button" class="carousel-arrow prev" @onclick="PrevNearby" aria-label="Previous hotels">&#8249;</button>
                 }
+                <div class="nearby-grid">
+                    @{
+                        var visibleNearby = nearbyHotels.Skip(nearbyOffset).Take(4).ToList();
+                    }
+                    @for (int i = 0; i < visibleNearby.Count; i++)
+                    {
+                        var nearby = visibleNearby[i];
+                        var miles = (0.4 + (nearbyOffset + i) * 0.2).ToString("0.0");
+                        var km = (0.6 + (nearbyOffset + i) * 0.3).ToString("0.0");
+                        <a href="hotel/@nearby.Id" class="nearby-card">
+                            <div class="nearby-img-wrap">
+                                <img src="@nearby.ImageUrl" alt="@nearby.Name" />
+                                <span class="distance-pill">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    Distance from @hotel.Name - @miles miles (@km km)
+                                </span>
+                            </div>
+                            <div class="nearby-body">
+                                <h4>@nearby.Name</h4>
+                                <p>@nearby.Area, @nearby.City</p>
+                                <div class="nearby-footer">
+                                    <div>
+                                        <strong>₦@nearby.PricePerNight.ToString("N0")</strong>
+                                        <span class="avg-label">Average price per night</span>
+                                    </div>
+                                    <span class="nearby-btn">Book Now</span>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                </div>
+                @if (nearbyOffset + 4 < nearbyHotels.Count)
+                {
+                    <button type="button" class="carousel-arrow next" @onclick="NextNearby" aria-label="Next hotels">&#8250;</button>
+                }
+            </div>
+
+            <div class="explore-locations">
+                <span>Explore other locations in @hotel.City</span>
+                <div class="location-pills">
+                    <a href="hotels?city=@hotel.City">Hotels in @hotel.Area</a>
+                    <a href="hotels?city=Lagos">Hotels in Ikeja</a>
+                    <a href="hotels?city=Lagos">Hotels in Ikoyi</a>
+                    <a href="hotels?city=Lagos">Hotels in Lekki</a>
+                    <a href="hotels?city=Abuja">Hotels in Victoria Island</a>
+                </div>
             </div>
         </section>
     }
@@ -197,6 +269,9 @@ else
     [Parameter] public int Id { get; set; }
     private Hotel? hotel;
     private List<Hotel> nearbyHotels = [];
+    private List<string> galleryImages = [];
+    private int? lightboxIndex;
+    private int nearbyOffset;
 
     private string guestName = "";
     private string guestEmail = "";
@@ -214,8 +289,40 @@ else
         nearbyHotels = hotel is not null
             ? HotelService.GetNearbyHotels(hotel.City, hotel.Id)
             : [];
+        galleryImages = hotel is not null
+            ? [
+                hotel.ImageUrl,
+                "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1000",
+                "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1000",
+                "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1000"
+              ]
+            : [];
+        lightboxIndex = null;
+        nearbyOffset = 0;
         inquiryStatus = "";
         faqStatus = "";
+    }
+
+    private void OpenLightbox(int index) => lightboxIndex = index;
+    private void CloseLightbox() => lightboxIndex = null;
+
+    private void PrevImage()
+    {
+        if (lightboxIndex is int i && galleryImages.Count > 0)
+            lightboxIndex = (i - 1 + galleryImages.Count) % galleryImages.Count;
+    }
+
+    private void NextImage()
+    {
+        if (lightboxIndex is int i && galleryImages.Count > 0)
+            lightboxIndex = (i + 1) % galleryImages.Count;
+    }
+
+    private void PrevNearby() => nearbyOffset = Math.Max(0, nearbyOffset - 1);
+    private void NextNearby()
+    {
+        if (nearbyOffset + 4 < nearbyHotels.Count)
+            nearbyOffset++;
     }
 
     private void SubmitInquiry()

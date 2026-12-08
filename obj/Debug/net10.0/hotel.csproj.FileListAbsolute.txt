@@ -252,8 +252,6 @@
 /home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/icudt_EFIGS.tptq2av103.dat
 /home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/icudt_no_CJK.lfu7j35m59.dat
 /home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/Microsoft.DotNet.HotReload.WebAssembly.Browser.qr4o4fxptz.wasm
-/home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/hotel.e8peqer9xt.wasm
-/home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/hotel.cg2ti3rj9a.pdb
 /home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/dotnet.js
 /home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/blazor.webassembly.js.gz
 /home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/Microsoft.AspNetCore.Authorization.f7yamg8acn.wasm.gz
@@ -463,8 +461,6 @@
 /home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/icudt_EFIGS.tptq2av103.dat.gz
 /home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/icudt_no_CJK.lfu7j35m59.dat.gz
 /home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/Microsoft.DotNet.HotReload.WebAssembly.Browser.qr4o4fxptz.wasm.gz
-/home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/hotel.e8peqer9xt.wasm.gz
-/home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/hotel.cg2ti3rj9a.pdb.gz
 /home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/dotnet.js.gz
 /home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/Microsoft.AspNetCore.Authorization.dll
 /home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/Microsoft.AspNetCore.Components.dll
@@ -879,7 +875,6 @@
 /home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/blazor.build.boot-extension.json
 /home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/dotnet.js
 /home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/1tsp40bv3d-{0}-8zr3c4rxe2-8zr3c4rxe2.gz
-/home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/b8sj9hktj1-{0}-3tmxm6yqqh-3tmxm6yqqh.gz
 /home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/bmtwch2p9k-{0}-66stpp682q-66stpp682q.gz
 /home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/75399scj82-{0}-f7yamg8acn-f7yamg8acn.gz
 /home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/wgvp8mzopy-{0}-i180xx2qq9-i180xx2qq9.gz
@@ -1088,7 +1083,18 @@
 /home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/fn16ylvleu-{0}-tptq2av103-tptq2av103.gz
 /home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/5ygmssjd3a-{0}-lfu7j35m59-lfu7j35m59.gz
 /home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/o5ilsf8cvt-{0}-qr4o4fxptz-qr4o4fxptz.gz
-/home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/kcqtk65rp1-{0}-e8peqer9xt-e8peqer9xt.gz
-/home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/ty0t9di0sr-{0}-cg2ti3rj9a-cg2ti3rj9a.gz
-/home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/q6n3npcp35-{0}-ajvm43ii6o-ajvm43ii6o.gz
 /home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/hotel.csproj.Up2Date
+/home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/hotel.7fccdlkycv.wasm
+/home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/hotel.wxbffnxlsl.pdb
+/home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/hotel.7fccdlkycv.wasm.gz
+/home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/wwwroot/_framework/hotel.wxbffnxlsl.pdb.gz
+/home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/release/web.config
+/home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/release/appsettings.Development.json
+/home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/release/appsettings.json
+/home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/release/hotel.runtimeconfig.json
+/home/realriga/development/me/Dotnet/hotel/bin/Debug/net10.0/release/hotel.staticwebassets.endpoints.json
+/home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/kcqtk65rp1-{0}-7fccdlkycv-7fccdlkycv.gz
+/home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/ty0t9di0sr-{0}-wxbffnxlsl-wxbffnxlsl.gz
+/home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/q6n3npcp35-{0}-kdr6t0qy4d-kdr6t0qy4d.gz
+/home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/iob41zqcg9-{0}-vsd8xhcp67-vsd8xhcp67.gz
+/home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/b8sj9hktj1-{0}-07aj3e86hf-07aj3e86hf.gz
