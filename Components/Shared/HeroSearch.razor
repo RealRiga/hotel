@@ -1,0 +1,48 @@
+<section class="hero">
+    <div class="container hero-content">
+        <h1>Find and book hotels in Nigeria.</h1>
+        <p>Search through 14,000 hotels in Nigeria</p>
+    </div>
+</section>
+
+<div class="search-sticky">
+    <div class="search-wrapper">
+        <div class="search-tabs">
+            <button class="tab @(activeTab == "search" ? "active" : "")" @onclick='() => activeTab = "search"'>
+                Search
+            </button>
+            <button class="tab @(activeTab == "ai" ? "active" : "")" @onclick='() => activeTab = "ai"'>
+                AI Search
+            </button>
+        </div>
+
+        <div class="search-box">
+            <input type="text"
+                   placeholder="@(activeTab == "ai" ? "Describe your ideal hotel (e.g. quiet pool in Lekki)..." : "Search for a city or particular hotel")"
+                   @bind="searchQuery" />
+            <input type="date" @bind="checkIn" />
+            <input type="date" @bind="checkOut" />
+
+            <button class="btn-search" @onclick="HandleSearch">Find Hotels</button>
+        </div>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(searchFeedback))
+    {
+        <p class="search-feedback">@searchFeedback</p>
+    }
+</div>
+
+@code {
+    private string activeTab = "search";
+    private string searchQuery = "";
+    private DateTime checkIn = DateTime.Today;
+    private DateTime checkOut = DateTime.Today.AddDays(1);
+    private string searchFeedback = "";
+
+    private void HandleSearch()
+    {
+        searchFeedback = string.IsNullOrWhiteSpace(searchQuery) 
+        ? "Please enter a city or hotel name." 
+        : $"Searching hotels in \"{searchQuery}\" from {checkIn:MMM dd} to {checkOut:MMM dd}...";
+    }
+}

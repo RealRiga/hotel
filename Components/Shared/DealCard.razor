@@ -1,0 +1,15 @@
+<div class="deal-card">
+    <div class="deal-image-wrap">
+        <img src="@Deal.ImageUrl" alt="@Deal.Name" />
+        <span class="badge">@Deal.Rating</span>
+    </div>
+    <div class="deal-body">
+        <h3>@Deal.Name</h3>
+        <p class="deal-city">@Deal.Location</p>
+        <p class="deal-price">₦@Deal.PricePerNight.ToString("N0") <span>/ night</span></p>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public HotelDeal Deal { get; set; } = default!;
+}

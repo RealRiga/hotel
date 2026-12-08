@@ -1,0 +1,43 @@
+.city-box {
+    border: 1px solid var(--primary);
+    border-radius: 4px;
+    padding: 14px 10px;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    background: #ffffff;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.city-box:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(0, 174, 255, 0.12);
+}
+
+.city-box strong {
+    color: var(--primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.city-box span {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+.city-box {
+    border: 1px solid #d0d5dd;
+    border-radius: 4px;
+    padding: 16px 10px;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #ffffff;
+}
+.city-box strong { color: var(--primary); font-size: 0.92rem; }
+.city-box span { color: var(--text-muted); font-size: 0.8rem; }

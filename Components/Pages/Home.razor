@@ -1,0 +1,91 @@
+@page "/"
+@rendermode InteractiveServer
+
+<HeroSearch />
+
+<section class="section container">
+    <div class="section-header">
+        <h2 class="section-title">Suggested Destinations in Nigeria</h2>
+        <p class="section-subtitle">Below are the most popular travel destinations in Nigeria</p>
+        <div class="section-divider"></div>
+    </div>
+
+    <div class="grid-6">
+        @foreach (var city in cities)
+        {
+            <CityCard City="city" />
+        }
+    </div>
+</section>
+
+<section class="section container">
+    <div class="section-header">
+        <h2 class="section-title">Today's Top Hotel Deals</h2>
+        <p class="section-subtitle">Handpicked discounts across top Nigerian cities</p>
+        <div class="section-divider"></div>
+    </div>
+
+    <div class="grid-3">
+        @foreach (var deal in topDeals)
+        {
+            <DealCard Deal="deal" />
+        }
+    </div>
+</section>
+
+<section class="section container">
+    <div class="section-header">
+        <h2 class="section-title">Popular cities with Hotels.ng travellers</h2>
+        <p class="section-subtitle">See the top destinations people are traveling to</p>
+        <div class="section-divider"></div>
+    </div>
+
+    <div class="grid-3">
+        @foreach (var city in popularCities)
+        {
+            <PopularCityCard City="city" />
+        }
+    </div>
+</section>
+
+<FeaturedIn />
+
+<section class="section container" style="text-align: center;">
+    <h2 class="section-title">Get More Bookings for Your Hotel</h2>
+    <p class="section-subtitle">Find out why over 13,137 hotels managers trust Hotels.ng</p>
+    <a href="#" style="display:inline-block;background:var(--primary);color:#fff;padding:12px 28px;border-radius:4px;text-decoration:none;font-weight:700;">Add Your Hotel</a>
+</section>
+
+<AppPromoBanner />
+
+@code {
+    private List<CityDestination> cities =
+    [
+        new("Lagos", 3709, "https://images.unsplash.com/photo-1618828665011-0abd973f7bb8?w=600"),
+        new("Abuja", 1321, "https://images.unsplash.com/photo-1577948000111-9c970dfe3743?w=600"),
+        new("Port Harcourt", 464, "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600"),
+        new("Kaduna", 337, "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600"),
+        new("Uyo", 228, "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600"),
+        new("Ibadan", 535, "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600")
+    ];
+
+    private List<HotelDeal> topDeals =
+    [
+        new("Florence Hotel and Suites", "Benin, Edo", 45000, "Up to 27% off", "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600"),
+        new("The Corinthia Villa Hotel", "Garki 2, Abuja", 82000, "Up to 20% off", "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600"),
+        new("Luxol Homes & Suites", "Ikeja, Lagos", 95000, "Up to 30% off", "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600"),
+        new("Delta Continental Hotel", "Ajao Estate, Lagos", 54000, "Up to 37% off", "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600"),
+        new("White Stone Hotel and Resort", "Port Harcourt, Rivers", 72000, "Up to 15% off", "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600"),
+        new("Wavecrest Beach Resort", "Ibeju-Lekki, Lagos", 68000, "Up to 18% off", "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600")
+    ];
+
+    private List<CityDestination> popularCities =
+    [
+        new("Lagos", 3709, "https://images.unsplash.com/photo-1618828665011-0abd973f7bb8?w=600"),
+        new("Abuja", 1321, "https://images.unsplash.com/photo-1577948000111-9c970dfe3743?w=600"),
+        new("Calabar", 281, "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600"),
+        new("Port Harcourt", 464, "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600"),
+        new("Owerri", 221, "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600"),
+        new("Uyo", 228, "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600")
+    ];
+}

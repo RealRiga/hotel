@@ -1,0 +1,12 @@
+<a href="/hotels?city=@City.Name" class="popular-card">
+    <img src="@City.ImageUrl" alt="@City.Name" />
+    <div class="popular-overlay">
+        <span>@City.HotelCount.ToString("N0")</span>
+        <h3>@City.Name Hotels</h3>
+        <span class="book-btn">Book Hotels in @City.Name</span>
+    </div>
+</a>
+
+@code {
+    [Parameter, EditorRequired] public CityDestination City { get; set; } = default!;
+}

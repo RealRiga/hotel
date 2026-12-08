@@ -1,0 +1,93 @@
+<div class="unlock-bar">
+    <div class="container unlock-inner">
+        <div>
+            <strong>Enter your email address to unlock hotel deals</strong>
+            <p>Sign up to start receiving exclusive offers</p>
+        </div>
+        <div class="unlock-form">
+            <input type="email" placeholder="Enter your email address" @bind="email" />
+            <button @onclick="HandleUnlock">Unlock</button>
+        </div>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(message))
+    {
+        <p class="unlock-msg">@message</p>
+    }
+</div>
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div>
+            <h4>Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Blog</a>
+            <a href="#">Job Openings</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+        <div>
+            <h4>Community</h4>
+            <a href="#">Twitter</a>
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">Travel Blog</a>
+            <a href="#">Tourist Attractions</a>
+        </div>
+        <div>
+            <h4>Top Cities</h4>
+            <a href="/hotels?city=Lagos">Hotels in Lagos</a>
+            <a href="/hotels?city=Abuja">Hotels in Abuja</a>
+            <a href="/hotels?city=Calabar">Hotels in Calabar</a>
+            <a href="/hotels?city=Port Harcourt">Hotels in Port Harcourt</a>
+            <a href="/hotels?city=Owerri">Hotels in Owerri</a>
+        </div>
+        <div>
+            <h4>Top Destinations</h4>
+            <a href="/hotels?city=Abuja">Abuja</a>
+            <a href="/hotels?city=Calabar">Calabar</a>
+            <a href="/hotels?city=Lagos">Lagos</a>
+            <a href="/hotels?city=Enugu">Enugu</a>
+            <a href="/hotels?city=Ibadan">Ibadan</a>
+        </div>
+        <div>
+            <h4>Top Hotels</h4>
+            <a href="#">Eko Hotel</a>
+            <a href="#">Transcorp Hilton</a>
+            <a href="#">The Lagos Continental</a>
+            <a href="#">Grand Ibro Hotel</a>
+            <a href="#">Shoregate Hotel</a>
+        </div>
+    </div>
+
+    <div class="container footer-bottom">
+        <div class="footer-left">
+            <span>Copyright &copy; 2026 Hotel Booking Limited All Rights Reserved</span>
+            <div class="social-links">
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="certified-by">
+            <span>Certified by:</span>
+            <img src="https://hotels.ng/img/footer/nanta.svg" alt="NANTA" title="National Association of Nigeria Travel Agencies (NANTA)" />
+            <img src="https://hotels.ng/img/footer/ntdc.svg" alt="NTDC" title="Nigerian Tourism Development Corporation (NTDC)" />
+        </div>
+    </div>
+</footer>
+
+@code {
+    private string email = "";
+    private string message = "";
+
+    private void HandleUnlock()
+    {
+        message = string.IsNullOrWhiteSpace(email)
+            ? "Please enter a valid email address."
+            : $"Subscribed {email}! Check your inbox for exclusive hotel deals.";
+        email = "";
+    }
+}

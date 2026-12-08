@@ -1,0 +1,10 @@
+<a href="/hotels?city=@City.Name" class="city-box">
+    <strong>Hotels in @City.Name</strong>
+    <span>@City.HotelCount.ToString("N0") hotels</span>
+</a>
+
+@code {
+    // [Parameter] = React props. [EditorRequired] = Typescript required prop! 
+    [Parameter, EditorRequired] public CityDestination City { get; set; } = default!;
+
+}

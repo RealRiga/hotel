@@ -1,0 +1,29 @@
+<section class="section container featured-section">
+    <div class="section-header">
+        <h2 class="section-title">We've been featured in</h2>
+        <div class="section-divider"></div>
+    </div>
+
+    <div class="featured-logos">
+        @foreach (var platform in platforms)
+        {
+            <a href="@platform.Url"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="featured-logo"
+               title="Read feature on @platform.Name">
+                <img src="@platform.LogoUrl" alt="@platform.Name" />
+            </a>
+        }
+    </div>
+</section>
+
+@code {
+    private List<FeaturedPlatform> platforms =
+    [
+        new("BBC", "http://www.bbc.co.uk/news/business-24381684", "https://upload.wikimedia.org/wikipedia/commons/4/41/BBC_Logo_2021.svg"),
+        new("Forbes", "http://www.forbes.com/sites/mfonobongnsehe/2015/02/05/30-most-promising-young-entrepreneurs-in-africa-2015/3/", "https://upload.wikimedia.org/wikipedia/commons/d/db/Forbes_logo.svg"),
+        new("Newsweek", "https://www.newsweek.com/2014/05/30/money-move-251883.html", "https://upload.wikimedia.org/wikipedia/commons/d/db/Newsweek_Logo.svg"),
+        new("ITWeb Africa", "https://itweb.africa/content/mQwkoq6Kxnlv3r9A", "https://www.google.com/s2/favicons?domain=itweb.africa&sz=128")
+    ];
+}

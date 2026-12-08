@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "phw0bkhMeKs=",
+  "success": true,
+  "projectFilePath": "/home/realriga/development/me/Dotnet/hotel/hotel.csproj",
+  "expectedPackageFiles": [
+    "/home/realriga/.nuget/packages/microsoft.aspnetcore.app.internal.assets/10.0.15/microsoft.aspnetcore.app.internal.assets.10.0.15.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,43 @@
+.featured-section[b-487hnq246h] {
+    text-align: center;
+}
+
+.featured-logos[b-487hnq246h] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 56px;
+    margin-top: 24px;
+}
+
+.featured-logo[b-487hnq246h] {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    opacity: 0.7;
+    filter: grayscale(100%);
+}
+
+.featured-logo img[b-487hnq246h] {
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+}
+
+.featured-logo:hover[b-487hnq246h] {
+    opacity: 1;
+    filter: grayscale(0%);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .featured-logos[b-487hnq246h] {
+        gap: 28px;
+    }
+
+    .featured-logo img[b-487hnq246h] {
+        height: 26px;
+    }
+}

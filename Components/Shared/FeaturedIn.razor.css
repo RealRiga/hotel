@@ -1,0 +1,43 @@
+.featured-section {
+    text-align: center;
+}
+
+.featured-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 56px;
+    margin-top: 24px;
+}
+
+.featured-logo {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    opacity: 0.7;
+    filter: grayscale(100%);
+}
+
+.featured-logo img {
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+}
+
+.featured-logo:hover {
+    opacity: 1;
+    filter: grayscale(0%);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .featured-logos {
+        gap: 28px;
+    }
+
+    .featured-logo img {
+        height: 26px;
+    }
+}

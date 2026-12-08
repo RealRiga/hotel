@@ -1,0 +1,89 @@
+:root {
+    --primary: #00aeff;
+    --primary-dark: #008ecc;
+    --text-dark: #1d2939;
+    --text-muted: #667085;
+    --bg-light: #f5f7fa;
+    --border: #e4e7ec;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    font-family: 'Overpass', sans-serif;
+    color: var(--text-dark);
+    background: #ffffff;
+    line-height: 1.5;
+    overflow-x: clip;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Render lists with @foreach */
+.section {
+    padding: 48px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.section-divider {
+    width: 48px;
+    height: 3px;
+    background: var(--primary);
+    margin: 12px auto 0;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.grid-6 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+@media (max-width: 600px) {
+    .section {
+        padding: 32px 0;
+    }
+
+    .section-title {
+        font-size: 1.25rem;
+    }
+
+    .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .grid-6 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+}
