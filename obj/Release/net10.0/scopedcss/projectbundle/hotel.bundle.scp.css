@@ -131,6 +131,25 @@
     .footer-grid[b-ejsd12o5f7] {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .footer-bottom-inner[b-ejsd12o5f7] {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .footer-left[b-ejsd12o5f7] {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .certified-by[b-ejsd12o5f7] {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
 }
 /* /Components/Layout/Navbar.razor.rz.scp.css */
 .navbar[b-s36cagkvy4] {
@@ -204,12 +223,62 @@
     font-weight: 700;
 }
 
+.nav-divider[b-s36cagkvy4] {
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.currency-wrapper[b-s36cagkvy4] {
+    position: relative;
+}
+
 .nav-dropdown[b-s36cagkvy4] {
     display: flex;
     align-items: center;
     gap: 6px;
     cursor: pointer;
     font-weight: 600;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.currency-dropdown[b-s36cagkvy4] {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 150px;
+    background: #ffffff;
+    color: var(--text-dark);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+    padding: 6px;
+    z-index: 300;
+}
+
+.currency-option[b-s36cagkvy4] {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: none;
+    background: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-align: left;
+}
+
+.currency-option:hover[b-s36cagkvy4],
+.currency-option.active[b-s36cagkvy4] {
+    background: #e0f4ff;
+    color: var(--primary);
 }
 
 .account-wrapper[b-s36cagkvy4] {
@@ -288,7 +357,8 @@
 }
 
 @media (max-width: 768px) {
-    .phone-pill[b-s36cagkvy4] {
+    .phone-pill[b-s36cagkvy4],
+    .nav-divider[b-s36cagkvy4] {
         display: none;
     }
 
@@ -1058,6 +1128,26 @@
     }
 }
 /* /Components/Pages/Hotels.razor.rz.scp.css */
+.breadcrumb-bar[b-s9qpvjlya7] {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+}
+
+.breadcrumb-inner[b-s9qpvjlya7] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.breadcrumb-inner a[b-s9qpvjlya7] {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
 .top-search-bar[b-s9qpvjlya7] {
     background: #ffffff;
     border-bottom: 1px solid var(--border);
@@ -1069,19 +1159,82 @@
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
+    align-items: stretch;
 }
 
 .top-search-inner input[type="text"][b-s9qpvjlya7] {
-    flex: 1 1 260px;
+    flex: 1 1 280px;
     padding: 10px 14px;
     border: 1px solid var(--border);
     border-radius: 4px;
 }
 
-.top-search-inner input[type="date"][b-s9qpvjlya7] {
-    padding: 10px 14px;
+.area-filter-row[b-s9qpvjlya7] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+}
+
+.area-label[b-s9qpvjlya7] {
+    color: var(--text-muted);
+}
+
+.area-links[b-s9qpvjlya7] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.area-link-btn[b-s9qpvjlya7] {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    font-size: 0.85rem;
+}
+
+.area-link-btn.active[b-s9qpvjlya7] {
+    text-decoration: underline;
+}
+
+.area-select[b-s9qpvjlya7] {
+    margin-left: auto;
+    padding: 6px 10px;
     border: 1px solid var(--border);
     border-radius: 4px;
+    background: #ffffff;
+    font-size: 0.84rem;
+    color: var(--text-dark);
+}
+
+.only-show-pills[b-s9qpvjlya7] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 16px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.only-show-pills button[b-s9qpvjlya7] {
+    background: #ffffff;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.only-show-pills button:hover[b-s9qpvjlya7] {
+    background: #e0f4ff;
 }
 
 .btn-find[b-s9qpvjlya7] {
@@ -1096,11 +1249,15 @@
 
 .search-layout[b-s9qpvjlya7] {
     display: grid;
-    grid-template-columns: 260px 1fr;
+    grid-template-columns: 260px minmax(0, 1fr);
     gap: 24px;
     padding-top: 28px;
     padding-bottom: 40px;
     align-items: start;
+}
+
+.results-main[b-s9qpvjlya7] {
+    min-width: 0;
 }
 
 .rate-alert-card[b-s9qpvjlya7] {
@@ -1386,7 +1543,12 @@
 
 @media (max-width: 900px) {
     .search-layout[b-s9qpvjlya7] {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .area-select[b-s9qpvjlya7] {
+        margin-left: 0;
+        width: 100%;
     }
 
     .mobile-filter-btn[b-s9qpvjlya7] {
@@ -1588,6 +1750,119 @@
 }
 .city-box strong[b-4q9efzlp4q] { color: var(--primary); font-size: 0.92rem; }
 .city-box span[b-4q9efzlp4q] { color: var(--text-muted); font-size: 0.8rem; }
+/* /Components/Shared/DateRangePicker.razor.rz.scp.css */
+.date-range-wrapper[b-7ryshx3an6] {
+    position: relative;
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.date-range-input[b-7ryshx3an6] {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 14px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.92rem;
+    color: var(--text-dark);
+    cursor: pointer;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.date-range-input i[b-7ryshx3an6] {
+    color: var(--text-muted);
+}
+
+.calendar-backdrop[b-7ryshx3an6] {
+    position: fixed;
+    inset: 0;
+    z-index: 490;
+}
+
+.calendar-popover[b-7ryshx3an6] {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 290px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+    padding: 14px;
+    z-index: 500;
+}
+
+.calendar-header[b-7ryshx3an6] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+.cal-nav[b-7ryshx3an6] {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.calendar-weekdays[b-7ryshx3an6],
+.calendar-days[b-7ryshx3an6] {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+}
+
+.calendar-weekdays span[b-7ryshx3an6] {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 4px 0;
+}
+
+.cal-day[b-7ryshx3an6] {
+    border: none;
+    background: transparent;
+    height: 34px;
+    border-radius: 4px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+
+.cal-day:hover:not(:disabled)[b-7ryshx3an6] {
+    background: #e0f4ff;
+}
+
+.cal-day:disabled[b-7ryshx3an6] {
+    color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.cal-day.in-range[b-7ryshx3an6] {
+    background: #bae6fd;
+    border-radius: 0;
+}
+
+.cal-day.start[b-7ryshx3an6],
+.cal-day.end[b-7ryshx3an6] {
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 700;
+    border-radius: 50%;
+}
 /* /Components/Shared/DealCard.razor.rz.scp.css */
 .deal-link[b-esu09zrsz9] {
     text-decoration: none;

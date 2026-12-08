@@ -130,4 +130,23 @@
     .footer-grid[b-ejsd12o5f7] {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .footer-bottom-inner[b-ejsd12o5f7] {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .footer-left[b-ejsd12o5f7] {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .certified-by[b-ejsd12o5f7] {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
 }

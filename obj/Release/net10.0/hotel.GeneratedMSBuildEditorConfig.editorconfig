@@ -73,6 +73,10 @@ build_metadata.AdditionalFiles.CssScope = b-gt0cwoo1b1
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9TaGFyZWQvQ2l0eUNhcmQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-4q9efzlp4q
 
+[/home/realriga/development/me/Dotnet/hotel/Components/Shared/DateRangePicker.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9TaGFyZWQvRGF0ZVJhbmdlUGlja2VyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-7ryshx3an6
+
 [/home/realriga/development/me/Dotnet/hotel/Components/Shared/DealCard.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9TaGFyZWQvRGVhbENhcmQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-esu09zrsz9

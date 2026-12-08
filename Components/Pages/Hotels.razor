@@ -2,10 +2,18 @@
 @inject HotelService HotelService
 @inject NavigationManager Nav
 
+<div class="breadcrumb-bar">
+    <div class="container breadcrumb-inner">
+        <a href="">Home</a>
+        <span>&rsaquo;</span>
+        <span>@(string.IsNullOrWhiteSpace(City) ? $"Hotels in Nigeria ({results.Count} hotels)" : $"{City} ({results.Count} hotels)")</span>
+    </div>
+</div>
+
 <div class="top-search-bar">
     <div class="container top-search-inner">
         <input type="text" placeholder="Search for a city or particular hotel" @bind="searchInput" />
-        <input type="date" @bind="checkIn" />
+        <DateRangePicker @bind-CheckIn="checkIn" @bind-CheckOut="checkOut" />
         <button class="btn-find" @onclick="RunSearch">Find Hotels</button>
     </div>
 </div>
@@ -101,12 +109,41 @@
             </button>
         </div>
 
+        <div class="area-filter-row">
+            <span class="area-label">Only show hotels in area</span>
+            <div class="area-links">
+                @foreach (var area in quickAreas)
+                {
+                    <button type="button"
+                            class="area-link-btn @(string.Equals(City, area, StringComparison.OrdinalIgnoreCase) ? "active" : "")"
+                            @onclick="() => FilterByArea(area)">
+                        @area
+                    </button>
+                }
+            </div>
+            <select class="area-select" @onchange="OnAreaSelectChanged">
+                <option value="">Choose another area</option>
+                @foreach (var area in allAreas)
+                {
+                    <option value="@area">@area</option>
+                }
+            </select>
+        </div>
+
         <div class="sort-tabs">
             <button class="@(sortBy == "top" ? "active" : "")" @onclick='() => SetSort("top")'>Our Top Picks</button>
             <button class="@(sortBy == "luxury" ? "active" : "")" @onclick='() => SetSort("luxury")'>Luxury Hotels</button>
             <button class="@(sortBy == "cheap" ? "active" : "")" @onclick='() => SetSort("cheap")'>Cheap Hotels</button>
             <button class="@(sortBy == "best" ? "active" : "")" @onclick='() => SetSort("best")'>Best Hotels</button>
             <button class="@(sortBy == "popular" ? "active" : "")" @onclick='() => SetSort("popular")'>Most Popular</button>
+        </div>
+
+        <div class="only-show-pills">
+            <span>Only show</span>
+            <button type="button" @onclick='() => FilterByArea("Ikeja")'>Cheap Hotels in Ikeja</button>
+            <button type="button" @onclick='() => FilterByArea("Lekki")'>Cheap Hotels in Lekki</button>
+            <button type="button" @onclick='() => FilterByArea("Victoria Island")'>Cheap Hotels in Victoria Island</button>
+            <button type="button" @onclick='() => FilterByArea("Ikoyi")'>Cheap Hotels in Ikoyi</button>
         </div>
 
         @if (!string.IsNullOrWhiteSpace(bookingMessage))
@@ -161,11 +198,28 @@
 
     private string searchInput = "";
     private DateTime checkIn = DateTime.Today;
+    private DateTime checkOut = DateTime.Today.AddDays(1);
     private string alertEmail = "";
     private decimal maxBudget = 500000;
     private string sortBy = "top";
     private string bookingMessage = "";
     private bool showMobileFilters = false;
+
+    private readonly List<string> quickAreas = ["Ikeja", "Lekki", "Victoria Island", "Ikoyi"];
+    private readonly List<string> allAreas = ["Ikeja", "Lekki", "Victoria Island", "Ikoyi", "Ajao Estate", "Maitama", "Wuse II", "Garki", "GRA", "New GRA"];
+
+    private void FilterByArea(string area)
+    {
+        searchInput = area;
+        Nav.NavigateTo($"hotels?city={Uri.EscapeDataString(area)}");
+    }
+
+    private void OnAreaSelectChanged(ChangeEventArgs e)
+    {
+        var val = e.Value?.ToString();
+        if (!string.IsNullOrWhiteSpace(val))
+            FilterByArea(val);
+    }
 
     private readonly List<(string Key, string Label)> availableAmenities =
     [

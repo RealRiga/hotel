@@ -55,8 +55,7 @@
                 }
             </div>
 
-            <input type="date" @bind="checkIn" />
-            <input type="date" @bind="checkOut" />
+            <DateRangePicker @bind-CheckIn="checkIn" @bind-CheckOut="checkOut" />
 
             <button class="btn-search" @onclick="HandleSearch">Find Hotels</button>
         </div>

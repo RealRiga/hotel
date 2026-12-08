@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "hotel",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-ZR7FUwtvO0H1s9z3UMKD9kHVoPEOMxV5dgShkACjTNA=",
+    "hash": "sha256-j7o3rwI9hTZ06d6jGcTn6eO2wiedY55/nnpBW4PqyBs=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.6ilbvndvcf.js"
@@ -1242,16 +1242,16 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "hotel.wasm",
-        "name": "hotel.7fccdlkycv.wasm",
-        "hash": "sha256-4ypPjCHCOsJFBtB3Hop585uN/Lx9owWavSHURCL90fI=",
+        "name": "hotel.4l8tv3aozb.wasm",
+        "hash": "sha256-uNv6L2gOAaFQArzlCR91lTfLWMst+VgH7GGaP7+UXwo=",
         "cache": "force-cache"
       }
     ],
     "pdb": [
       {
         "virtualPath": "hotel.pdb",
-        "name": "hotel.wxbffnxlsl.pdb",
-        "hash": "sha256-NGUM5vVDuiJQdlpG84CxvRXQu4+Aldo0A33UMROWp2s=",
+        "name": "hotel.lih5bi9dlk.pdb",
+        "hash": "sha256-7Sozj87wqmxFTi8l71BReSJz3w+vdPq5qECZdnzCeh4=",
         "cache": "force-cache"
       }
     ],

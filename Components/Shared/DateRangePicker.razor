@@ -1,0 +1,103 @@
+<div class="date-range-wrapper">
+    <button type="button" class="date-range-input" @onclick="ToggleCalendar">
+        <i class="fa-regular fa-calendar"></i>
+        <span>@CheckIn.ToString("ddd, dd MMM") - @CheckOut.ToString("ddd, dd MMM")</span>
+    </button>
+
+    @if (isOpen)
+    {
+        <div class="calendar-backdrop" @onclick="CloseCalendar"></div>
+        <div class="calendar-popover" @onclick:stopPropagation="true">
+            <div class="calendar-header">
+                <button type="button" class="cal-nav" @onclick="PrevMonth" aria-label="Previous month">&lsaquo;</button>
+                <strong>@displayMonth.ToString("MMMM yyyy")</strong>
+                <button type="button" class="cal-nav" @onclick="NextMonth" aria-label="Next month">&rsaquo;</button>
+            </div>
+
+            <div class="calendar-weekdays">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+
+            <div class="calendar-days">
+                @foreach (var day in GetCalendarDays())
+                {
+                    if (day is null)
+                    {
+                        <span class="cal-empty"></span>
+                    }
+                    else
+                    {
+                        var d = day.Value;
+                        var isStart = d.Date == CheckIn.Date;
+                        var isEnd = d.Date == CheckOut.Date;
+                        var inRange = d.Date > CheckIn.Date && d.Date < CheckOut.Date;
+                        var isPast = d.Date < DateTime.Today;
+                        <button type="button"
+                                disabled="@isPast"
+                                class="cal-day @(isStart ? "start" : "") @(isEnd ? "end" : "") @(inRange ? "in-range" : "")"
+                                @onclick="() => SelectDay(d)">
+                            @d.Day
+                        </button>
+                    }
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public DateTime CheckIn { get; set; } = DateTime.Today;
+    [Parameter] public EventCallback<DateTime> CheckInChanged { get; set; }
+
+    [Parameter] public DateTime CheckOut { get; set; } = DateTime.Today.AddDays(1);
+    [Parameter] public EventCallback<DateTime> CheckOutChanged { get; set; }
+
+    private bool isOpen;
+    private bool pickingCheckOut;
+    private DateTime displayMonth = new(DateTime.Today.Year, DateTime.Today.Month, 1);
+
+    private void ToggleCalendar()
+    {
+        isOpen = !isOpen;
+        if (isOpen)
+        {
+            displayMonth = new DateTime(CheckIn.Year, CheckIn.Month, 1);
+            pickingCheckOut = false;
+        }
+    }
+
+    private void CloseCalendar() => isOpen = false;
+
+    private void PrevMonth() => displayMonth = displayMonth.AddMonths(-1);
+    private void NextMonth() => displayMonth = displayMonth.AddMonths(1);
+
+    private async Task SelectDay(DateTime day)
+    {
+        if (!pickingCheckOut || day <= CheckIn.Date)
+        {
+            await CheckInChanged.InvokeAsync(day);
+            await CheckOutChanged.InvokeAsync(day.AddDays(1));
+            pickingCheckOut = true;
+        }
+        else
+        {
+            await CheckOutChanged.InvokeAsync(day);
+            pickingCheckOut = false;
+            isOpen = false;
+        }
+    }
+
+    private List<DateTime?> GetCalendarDays()
+    {
+        var days = new List<DateTime?>();
+        var firstDay = new DateTime(displayMonth.Year, displayMonth.Month, 1);
+        int offset = (int)firstDay.DayOfWeek;
+        for (int i = 0; i < offset; i++) days.Add(null);
+
+        int count = DateTime.DaysInMonth(displayMonth.Year, displayMonth.Month);
+        for (int d = 1; d <= count; d++)
+            days.Add(new DateTime(displayMonth.Year, displayMonth.Month, d));
+
+        return days;
+    }
+}

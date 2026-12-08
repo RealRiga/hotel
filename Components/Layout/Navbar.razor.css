@@ -69,12 +69,62 @@
     font-weight: 700;
 }
 
+.nav-divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.currency-wrapper {
+    position: relative;
+}
+
 .nav-dropdown {
     display: flex;
     align-items: center;
     gap: 6px;
     cursor: pointer;
     font-weight: 600;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.currency-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 150px;
+    background: #ffffff;
+    color: var(--text-dark);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+    padding: 6px;
+    z-index: 300;
+}
+
+.currency-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: none;
+    background: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-align: left;
+}
+
+.currency-option:hover,
+.currency-option.active {
+    background: #e0f4ff;
+    color: var(--primary);
 }
 
 .account-wrapper {
@@ -153,7 +203,8 @@
 }
 
 @media (max-width: 768px) {
-    .phone-pill {
+    .phone-pill,
+    .nav-divider {
         display: none;
     }
 

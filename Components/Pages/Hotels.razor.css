@@ -1,3 +1,23 @@
+.breadcrumb-bar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+}
+
+.breadcrumb-inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.breadcrumb-inner a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
 .top-search-bar {
     background: #ffffff;
     border-bottom: 1px solid var(--border);
@@ -9,19 +29,82 @@
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
+    align-items: stretch;
 }
 
 .top-search-inner input[type="text"] {
-    flex: 1 1 260px;
+    flex: 1 1 280px;
     padding: 10px 14px;
     border: 1px solid var(--border);
     border-radius: 4px;
 }
 
-.top-search-inner input[type="date"] {
-    padding: 10px 14px;
+.area-filter-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+}
+
+.area-label {
+    color: var(--text-muted);
+}
+
+.area-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.area-link-btn {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    font-size: 0.85rem;
+}
+
+.area-link-btn.active {
+    text-decoration: underline;
+}
+
+.area-select {
+    margin-left: auto;
+    padding: 6px 10px;
     border: 1px solid var(--border);
     border-radius: 4px;
+    background: #ffffff;
+    font-size: 0.84rem;
+    color: var(--text-dark);
+}
+
+.only-show-pills {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 16px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.only-show-pills button {
+    background: #ffffff;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.only-show-pills button:hover {
+    background: #e0f4ff;
 }
 
 .btn-find {
@@ -36,11 +119,15 @@
 
 .search-layout {
     display: grid;
-    grid-template-columns: 260px 1fr;
+    grid-template-columns: 260px minmax(0, 1fr);
     gap: 24px;
     padding-top: 28px;
     padding-bottom: 40px;
     align-items: start;
+}
+
+.results-main {
+    min-width: 0;
 }
 
 .rate-alert-card {
@@ -326,7 +413,12 @@
 
 @media (max-width: 900px) {
     .search-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .area-select {
+        margin-left: 0;
+        width: 100%;
     }
 
     .mobile-filter-btn {

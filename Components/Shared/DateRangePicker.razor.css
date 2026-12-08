@@ -1,0 +1,112 @@
+.date-range-wrapper {
+    position: relative;
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.date-range-input {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 14px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.92rem;
+    color: var(--text-dark);
+    cursor: pointer;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.date-range-input i {
+    color: var(--text-muted);
+}
+
+.calendar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 490;
+}
+
+.calendar-popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 290px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+    padding: 14px;
+    z-index: 500;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+.cal-nav {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+}
+
+.calendar-weekdays span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 4px 0;
+}
+
+.cal-day {
+    border: none;
+    background: transparent;
+    height: 34px;
+    border-radius: 4px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+
+.cal-day:hover:not(:disabled) {
+    background: #e0f4ff;
+}
+
+.cal-day:disabled {
+    color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.cal-day.in-range {
+    background: #bae6fd;
+    border-radius: 0;
+}
+
+.cal-day.start,
+.cal-day.end {
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 700;
+    border-radius: 50%;
+}

@@ -10,19 +10,42 @@
                 <i class="fa-brands fa-whatsapp"></i>
             </a>
 
+            <span class="nav-divider"></span>
+
             <div class="phone-pill">
                 <i class="fa-solid fa-headset"></i>
                 <div class="phone-text">
                     <small>You can call us to book your hotel</small>
-                    <span>+234 806 221 1509 <i class="fa-solid fa-caret-down"></i></span>
+                    <span>+234 810 604 0478 <i class="fa-solid fa-caret-down"></i></span>
                 </div>
             </div>
 
-            <div class="nav-dropdown">
-                <span class="flag">🇳🇬</span>
-                <span>₦</span>
-                <i class="fa-solid fa-caret-down"></i>
+            <span class="nav-divider"></span>
+
+            <div class="currency-wrapper">
+                <button type="button" class="nav-dropdown" @onclick="ToggleCurrency">
+                    <span class="flag">@selectedCurrency.Flag</span>
+                    <span>@selectedCurrency.Symbol</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                </button>
+
+                @if (showCurrencyMenu)
+                {
+                    <div class="currency-dropdown">
+                        @foreach (var c in currencies)
+                        {
+                            <button type="button"
+                                    class="currency-option @(c.Code == selectedCurrency.Code ? "active" : "")"
+                                    @onclick="() => SelectCurrency(c)">
+                                <span>@c.Flag</span>
+                                <span>@c.Code (@c.Symbol)</span>
+                            </button>
+                        }
+                    </div>
+                }
             </div>
+
+            <span class="nav-divider"></span>
 
             <div class="account-wrapper">
                 <button type="button" class="account-btn" @onclick="ToggleMenu">
@@ -57,6 +80,21 @@
 
 @code {
     private bool showMenu = false;
+    private bool showCurrencyMenu = false;
+
+    private record CurrencyOption(string Code, string Symbol, string Flag);
+
+    private readonly List<CurrencyOption> currencies =
+    [
+        new("NGN", "₦", "🇳🇬"),
+        new("USD", "$", "🇺🇸"),
+        new("GBP", "£", "🇬🇧"),
+        new("EUR", "€", "🇪🇺"),
+        new("CAD", "C$", "🇨🇦"),
+        new("GHS", "₵", "🇬🇭")
+    ];
+
+    private CurrencyOption selectedCurrency = new("NGN", "₦", "🇳🇬");
 
     protected override void OnInitialized()
     {
@@ -65,7 +103,23 @@
 
     private void HandleAuthChanged() => InvokeAsync(StateHasChanged);
 
-    private void ToggleMenu() => showMenu = !showMenu;
+    private void ToggleMenu()
+    {
+        showMenu = !showMenu;
+        showCurrencyMenu = false;
+    }
+
+    private void ToggleCurrency()
+    {
+        showCurrencyMenu = !showCurrencyMenu;
+        showMenu = false;
+    }
+
+    private void SelectCurrency(CurrencyOption option)
+    {
+        selectedCurrency = option;
+        showCurrencyMenu = false;
+    }
 
     private void CloseMenu() => showMenu = false;
 
