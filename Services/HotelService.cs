@@ -1,10 +1,11 @@
+using System.Net.Http.Json;
 using hotel.Models;
 
 namespace hotel.Services;
 
-public class HotelService
+public class HotelService(HttpClient http, ApiFeedbackService feedback)
 {
-    private readonly List<Hotel> _hotels =
+    private List<Hotel> _hotels =
     [
         new(1, "Lagos Oriental Hotel", "Lagos", "Victoria Island, Lagos - 3 Lekki Road", 253000, "Save ₦25,000", "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600", 8.1, 85010, ["Bar", "Pool", "Restaurant", "Internet", "Gym"]),
         new(2, "Eko Hotel & Suites", "Lagos", "Victoria Island, Lagos - Plot 1415 Adetokunbo Ademola", 320000, "Save ₦35,000", "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600", 8.8, 98500, ["Bar", "Pool", "Restaurant", "Internet", "Gym"]),
@@ -23,6 +24,74 @@ public class HotelService
         new(15, "Tinapa Lakeside Hotel", "Calabar", "Adiabo, Calabar - Cross River", 68000, "Up to 20% off", "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600", 8.0, 21500, ["Bar", "Pool", "Restaurant", "Internet"]),
         new(16, "Ibom Icon Hotel & Golf Resort", "Uyo", "Nwaniba Road, Uyo - Akwa Ibom", 185000, "Save ₦20,000", "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600", 8.7, 36800, ["Bar", "Pool", "Restaurant", "Internet", "Gym"])
     ];
+
+    public async Task LoadHotelsAsync(CancellationToken cancellationToken = default)
+    {
+        feedback.BeginRequest();
+        try
+        {
+            var hotels = await http.GetFromJsonAsync<List<Hotel>>("api/hotels", cancellationToken);
+            if (hotels is { Count: > 0 })
+                _hotels = hotels;
+        }
+        catch (HttpRequestException)
+        {
+            feedback.ShowError("Could not refresh hotels. Showing the saved catalog.");
+        }
+        finally
+        {
+            feedback.EndRequest();
+        }
+    }
+
+    public async Task<BookingDto?> CreateBookingAsync(
+        int hotelId,
+        string guestName,
+        string guestEmail,
+        string guestPhone,
+        DateTime checkIn,
+        DateTime checkOut,
+        CancellationToken cancellationToken = default)
+    {
+        feedback.BeginRequest();
+        try
+        {
+            var response = await http.PostAsJsonAsync("api/bookings",
+                new CreateBookingRequestDto(
+                    hotelId,
+                    guestName,
+                    guestEmail,
+                    guestPhone,
+                    new DateTimeOffset(checkIn),
+                    new DateTimeOffset(checkOut)),
+                cancellationToken);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                feedback.ShowError("We couldn't create your booking.");
+                return null;
+            }
+
+            var booking = await response.Content.ReadFromJsonAsync<BookingDto>(cancellationToken: cancellationToken);
+            if (booking is null)
+            {
+                feedback.ShowError("The booking response was invalid.");
+                return null;
+            }
+
+            feedback.ShowSuccess($"Booking #{booking.Id} created successfully.");
+            return booking;
+        }
+        catch (HttpRequestException)
+        {
+            feedback.ShowError("Could not connect to the booking service.");
+            return null;
+        }
+        finally
+        {
+            feedback.EndRequest();
+        }
+    }
 
     public List<Hotel> SearchHotels(string? query)
     {

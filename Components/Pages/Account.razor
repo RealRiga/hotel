@@ -35,8 +35,8 @@
             <p class="auth-error">@error</p>
         }
 
-        <button class="auth-submit" @onclick="HandleSubmit">
-            @(isSignUp ? "Sign up" : "Sign in")
+        <button class="auth-submit" @onclick="HandleSubmit" disabled="@isBusy">
+            @(isBusy ? "Please wait..." : isSignUp ? "Sign up" : "Sign in")
         </button>
 
         <div class="auth-divider"><span>or</span></div>
@@ -75,8 +75,9 @@
     private string password = "";
     private string error = "";
     private bool showPassword = false;
+    private bool isBusy;
 
-    private void HandleSubmit()
+    private async Task HandleSubmit()
     {
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
         {
@@ -84,18 +85,30 @@
             return;
         }
 
-        var displayName = !string.IsNullOrWhiteSpace(name)
-            ? name
-            : email.Split('@')[0];
+        isBusy = true;
+        error = "";
+        try
+        {
+            var authError = isSignUp
+                ? await Auth.RegisterAsync(name, email, password)
+                : await Auth.LoginAsync(email, password);
 
-        Auth.SignIn(displayName, email);
+            if (!string.IsNullOrWhiteSpace(authError))
+            {
+                error = authError;
+                return;
+            }
+        }
+        finally
+        {
+            isBusy = false;
+        }
+
         Nav.NavigateTo("");
     }
 
     private void SignInWithGoogle()
     {
-        // Demo Google sign-in; replace with NavigationManager.NavigateTo("/auth/google-login", forceLoad: true) for real OAuth
-        Auth.SignIn("Google User", "user@gmail.com");
-        Nav.NavigateTo("");
+        error = "Google sign-in is not configured yet.";
     }
 }

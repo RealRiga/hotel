@@ -1,0 +1,26 @@
+@inject ApiFeedbackService Feedback
+@implements IDisposable
+
+@if (Feedback.IsLoading)
+{
+    <div class="api-loader-backdrop" role="status" aria-live="polite" aria-label="Loading">
+        <div class="api-loader">
+            <span class="api-loader-spinner"></span>
+            <span>Loading...</span>
+        </div>
+    </div>
+}
+
+@code {
+    protected override void OnInitialized()
+    {
+        Feedback.OnChange += HandleChanged;
+    }
+
+    private void HandleChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        Feedback.OnChange -= HandleChanged;
+    }
+}

@@ -67,6 +67,11 @@
     color: var(--text-dark);
 }
 
+.tab i,
+.btn-search i {
+    margin-right: 6px;
+}
+
 .tab.active {
     background: #ffffff;
     color: var(--primary);
@@ -113,6 +118,17 @@
 
 .search-input-wrap input {
     width: 100%;
+    padding-left: 40px;
+}
+
+.search-field-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    z-index: 2;
+    pointer-events: none;
 }
 
 .suggestions-dropdown {

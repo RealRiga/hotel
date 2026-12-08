@@ -67,6 +67,10 @@
                         else
                         {
                             <p class="dropdown-user">Signed in as <strong>@Auth.UserName</strong></p>
+                            @if (Auth.IsAdmin)
+                            {
+                                <a href="admin" class="dropdown-signin-btn" @onclick="CloseMenu">Admin dashboard</a>
+                            }
                             <button type="button" class="dropdown-signout-btn" @onclick="HandleSignOut">
                                 Sign out
                             </button>

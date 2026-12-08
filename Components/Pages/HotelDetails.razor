@@ -1,5 +1,6 @@
 @page "/hotel/{Id:int}"
 @inject HotelService HotelService
+@inject AuthService Auth
 @inject NavigationManager Nav
 
 @if (hotel is null)
@@ -110,9 +111,11 @@ else
                 <input type="text" placeholder="Full Name" @bind="guestName" />
                 <input type="email" placeholder="Email Address" @bind="guestEmail" />
                 <input type="tel" placeholder="Phone Number" @bind="guestPhone" />
+                <input type="date" @bind="checkIn" />
+                <input type="date" @bind="checkOut" />
 
-                <button type="button" class="inquiry-btn" @onclick="SubmitInquiry">
-                    BOOK / SEND CHEAPER PRICES
+                <button type="button" class="inquiry-btn" @onclick="SubmitInquiry" disabled="@isBooking">
+                    @(isBooking ? "Creating booking..." : "BOOK / SEND CHEAPER PRICES")
                 </button>
 
                 @if (!string.IsNullOrWhiteSpace(inquiryStatus))
@@ -277,14 +280,18 @@ else
     private string guestEmail = "";
     private string guestPhone = "";
     private string inquiryStatus = "";
+    private DateTime checkIn = DateTime.Today;
+    private DateTime checkOut = DateTime.Today.AddDays(1);
+    private bool isBooking;
 
     private string faqName = "";
     private string faqEmail = "";
     private string faqMessage = "";
     private string faqStatus = "";
 
-    protected override void OnParametersSet()
+    protected override async Task OnParametersSetAsync()
     {
+        await HotelService.LoadHotelsAsync();
         hotel = HotelService.GetHotelById(Id);
         nearbyHotels = hotel is not null
             ? HotelService.GetNearbyHotels(hotel.City, hotel.Id)
@@ -325,11 +332,40 @@ else
             nearbyOffset++;
     }
 
-    private void SubmitInquiry()
+    private async Task SubmitInquiry()
     {
         inquiryStatus = string.IsNullOrWhiteSpace(guestName) || string.IsNullOrWhiteSpace(guestPhone)
             ? "Please enter your name and phone number."
-            : $"Request received for {hotel?.Name}! Our team will reach out to {guestName} shortly.";
+            : "";
+
+        if (!string.IsNullOrWhiteSpace(inquiryStatus) || hotel is null)
+            return;
+
+        if (checkOut <= checkIn)
+        {
+            inquiryStatus = "Check-out must be after check-in.";
+            return;
+        }
+
+        isBooking = true;
+        try
+        {
+            var booking = await HotelService.CreateBookingAsync(
+                hotel.Id,
+                guestName,
+                string.IsNullOrWhiteSpace(guestEmail) ? Auth.UserEmail : guestEmail,
+                guestPhone,
+                checkIn,
+                checkOut);
+
+            inquiryStatus = booking is null
+                ? "We couldn't create your booking. Please try again."
+                : $"Booking #{booking.Id} created for {booking.Status.ToLowerInvariant()} status.";
+        }
+        finally
+        {
+            isBooking = false;
+        }
     }
 
     private void SubmitFaq()

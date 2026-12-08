@@ -12,7 +12,10 @@
 
 <div class="top-search-bar">
     <div class="container top-search-inner">
-        <input type="text" placeholder="Search for a city or particular hotel" @bind="searchInput" />
+        <div class="top-search-input">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="text" placeholder="Search for a city or particular hotel" @bind="searchInput" />
+        </div>
         <DateRangePicker @bind-CheckIn="checkIn" @bind-CheckOut="checkOut" />
         <button class="btn-find" @onclick="RunSearch">Find Hotels</button>
     </div>
@@ -91,6 +94,12 @@
     </aside>
 
     <div class="results-main">
+        @if (isLoading)
+        {
+            <div class="empty-results"><p>Loading hotels from the API...</p></div>
+        }
+        else
+        {
         <div class="results-top-row">
             <div>
                 <h1 class="results-heading">
@@ -164,6 +173,7 @@
                 <HotelResultCard Hotel="hotel" OnBook="HandleBook" />
             }
         }
+        }
 
         <div class="inline-deals-bar">
             <div class="inline-deals-text">
@@ -204,6 +214,7 @@
     private string sortBy = "top";
     private string bookingMessage = "";
     private bool showMobileFilters = false;
+    private bool isLoading = true;
 
     private readonly List<string> quickAreas = ["Ikeja", "Lekki", "Victoria Island", "Ikoyi"];
     private readonly List<string> allAreas = ["Ikeja", "Lekki", "Victoria Island", "Ikoyi", "Ajao Estate", "Maitama", "Wuse II", "Garki", "GRA", "New GRA"];
@@ -248,10 +259,13 @@
         ApplyFilters();
     }
 
-    protected override void OnParametersSet()
+    protected override async Task OnParametersSetAsync()
     {
+        isLoading = true;
+        await HotelService.LoadHotelsAsync();
         searchInput = City ?? "";
         ApplyFilters();
+        isLoading = false;
     }
 
     private void RunSearch()

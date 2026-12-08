@@ -1,0 +1,41 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "hotels-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-08",
+  "observability": {
+    "enabled": true
+  },
+  "containers": [
+    {
+      "class_name": "HotelApiContainer",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "base": {
+          "dockerfile": "./Dockerfile"
+        }
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "HOTEL_API",
+        "class_name": "HotelApiContainer"
+      }
+    ]
+  },
+  "exports": {
+    "HotelApiContainer": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  },
+  "vars": {
+    "ASPNETCORE_ENVIRONMENT": "Production",
+    "DATABASE_PROVIDER": "Postgres",
+    "JWT_ISSUER": "HotelApi",
+    "JWT_AUDIENCE": "HotelsNgClient",
+    "SEED_ADMIN_NAME": "Hotels.ng Admin"
+  }
+}

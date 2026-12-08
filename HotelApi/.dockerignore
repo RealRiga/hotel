@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+node_modules/
+.wrangler/
+worker-configuration.d.ts
+.env*
+.dev.vars*
+*.db
+*.db-shm
+*.db-wal

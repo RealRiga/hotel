@@ -33,10 +33,28 @@
 }
 
 .top-search-inner input[type="text"] {
-    flex: 1 1 280px;
+    width: 100%;
     padding: 10px 14px;
     border: 1px solid var(--border);
     border-radius: 4px;
+}
+
+.top-search-input {
+    position: relative;
+    flex: 1 1 280px;
+}
+
+.top-search-input > i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    z-index: 2;
+}
+
+.top-search-input input[type="text"] {
+    padding-left: 38px;
 }
 
 .area-filter-row {

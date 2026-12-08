@@ -1,0 +1,44 @@
+@inject ApiFeedbackService Feedback
+@implements IDisposable
+
+<div class="api-toast-region" aria-live="polite" aria-atomic="true">
+    @foreach (var toast in Feedback.Toasts)
+    {
+        <div class="api-toast @GetTypeClass(toast.Type)" role="@GetRole(toast.Type)">
+            <span class="api-toast-icon">@GetIcon(toast.Type)</span>
+            <span class="api-toast-message">@toast.Message</span>
+            <button type="button" @onclick="() => Feedback.Dismiss(toast.Id)" aria-label="Dismiss message">&times;</button>
+        </div>
+    }
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        Feedback.OnChange += HandleChanged;
+    }
+
+    private void HandleChanged() => InvokeAsync(StateHasChanged);
+
+    private static string GetTypeClass(ToastType type) => type switch
+    {
+        ToastType.Success => "success",
+        ToastType.Error => "error",
+        _ => "info"
+    };
+
+    private static string GetRole(ToastType type) =>
+        type == ToastType.Error ? "alert" : "status";
+
+    private static string GetIcon(ToastType type) => type switch
+    {
+        ToastType.Success => "✓",
+        ToastType.Error => "!",
+        _ => "i"
+    };
+
+    public void Dispose()
+    {
+        Feedback.OnChange -= HandleChanged;
+    }
+}

@@ -1,0 +1,255 @@
+@page "/admin"
+@inject AuthService Auth
+@inject HttpClient Http
+@inject ApiFeedbackService Feedback
+@inject NavigationManager Nav
+
+<section class="container admin-page">
+    @if (!Auth.IsLoggedIn)
+    {
+        <div class="admin-empty">
+            <h1>Administrator sign-in required</h1>
+            <p>Sign in with an administrator account to open the dashboard.</p>
+            <a href="account">Sign in</a>
+        </div>
+    }
+    else if (!Auth.IsAdmin)
+    {
+        <div class="admin-empty">
+            <h1>Access denied</h1>
+            <p>This dashboard is available to administrator accounts only.</p>
+            <a href="">Return home</a>
+        </div>
+    }
+    else
+    {
+        <div class="admin-header">
+            <div>
+                <p>Hotels.ng Administration</p>
+                <h1>Dashboard</h1>
+            </div>
+            <button type="button" @onclick="() => LoadDataAsync(true)" disabled="@isLoading">
+                @(isLoading ? "Refreshing..." : "Refresh")
+            </button>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(error))
+        {
+            <div class="admin-error">@error</div>
+        }
+
+        @if (stats is not null)
+        {
+            <div class="admin-stats">
+                <article><span>Total hotels</span><strong>@stats.TotalHotels</strong></article>
+                <article><span>Total users</span><strong>@stats.TotalUsers</strong></article>
+                <article><span>Total bookings</span><strong>@stats.TotalBookings</strong></article>
+                <article><span>Pending</span><strong>@stats.PendingBookings</strong></article>
+                <article><span>Revenue</span><strong>₦@stats.TotalRevenue.ToString("N0")</strong></article>
+            </div>
+        }
+
+        <div class="admin-grid">
+            <section class="admin-panel">
+                <div class="admin-panel-header">
+                    <h2>Bookings</h2>
+                    <span>@bookings.Count</span>
+                </div>
+                @if (bookings.Count == 0)
+                {
+                    <p class="admin-muted">No bookings found.</p>
+                }
+                else
+                {
+                    <div class="admin-table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Guest</th><th>Hotel</th><th>Dates</th><th>Total</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var booking in bookings)
+                                {
+                                    <tr>
+                                        <td>
+                                            <strong>@booking.GuestName</strong>
+                                            <small>@booking.GuestEmail</small>
+                                        </td>
+                                        <td>@booking.HotelName</td>
+                                        <td>@booking.CheckIn.ToString("dd MMM") - @booking.CheckOut.ToString("dd MMM")</td>
+                                        <td>₦@booking.TotalPrice.ToString("N0")</td>
+                                        <td>
+                                            <select value="@booking.Status"
+                                                    @onchange="e => UpdateStatusAsync(booking.Id, e.Value?.ToString())">
+                                                <option>Pending</option>
+                                                <option>Confirmed</option>
+                                                <option>Cancelled</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </section>
+
+            <section class="admin-panel">
+                <div class="admin-panel-header">
+                    <h2>Users</h2>
+                    <span>@users.Count</span>
+                </div>
+                @if (users.Count == 0)
+                {
+                    <p class="admin-muted">No users found.</p>
+                }
+                else
+                {
+                    <div class="admin-user-list">
+                        @foreach (var user in users)
+                        {
+                            <article>
+                                <div class="admin-avatar">@user.Name.FirstOrDefault()</div>
+                                <div>
+                                    <strong>@user.Name</strong>
+                                    <small>@user.Email</small>
+                                </div>
+                                <span class="admin-role">@user.Role</span>
+                            </article>
+                        }
+                    </div>
+                }
+            </section>
+        </div>
+
+        <section class="admin-panel admin-hotels">
+            <div class="admin-panel-header">
+                <h2>Hotels</h2>
+                <span>@hotels.Count</span>
+            </div>
+            @if (hotels.Count == 0)
+            {
+                <p class="admin-muted">No hotels found.</p>
+            }
+            else
+            {
+                <div class="admin-hotel-grid">
+                    @foreach (var hotel in hotels)
+                    {
+                        <article>
+                            <img src="@hotel.ImageUrl" alt="@hotel.Name" />
+                            <div>
+                                <strong>@hotel.Name</strong>
+                                <small>@hotel.Area, @hotel.City</small>
+                                <span>₦@hotel.PricePerNight.ToString("N0") / night</span>
+                            </div>
+                            <button type="button" @onclick="() => DeleteHotelAsync(hotel.Id)">Delete</button>
+                        </article>
+                    }
+                </div>
+            }
+        </section>
+    }
+</section>
+
+@code {
+    private AdminStatsDto? stats;
+    private List<UserDto> users = [];
+    private List<BookingDto> bookings = [];
+    private List<Hotel> hotels = [];
+    private bool isLoading;
+    private string error = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Auth.IsAdmin)
+            await LoadDataAsync();
+    }
+
+    private async Task LoadDataAsync(bool notifySuccess = false)
+    {
+        Feedback.BeginRequest();
+        isLoading = true;
+        error = "";
+        try
+        {
+            stats = await Http.GetFromJsonAsync<AdminStatsDto>("api/admin/stats");
+            users = await Http.GetFromJsonAsync<List<UserDto>>("api/admin/users") ?? [];
+            bookings = await Http.GetFromJsonAsync<List<BookingDto>>("api/bookings") ?? [];
+            hotels = await Http.GetFromJsonAsync<List<Hotel>>("api/hotels") ?? [];
+            if (notifySuccess)
+                Feedback.ShowSuccess("Dashboard data refreshed.");
+        }
+        catch (HttpRequestException)
+        {
+            error = "Could not load administrator data. Confirm the API is running.";
+            Feedback.ShowError(error);
+        }
+        finally
+        {
+            isLoading = false;
+            Feedback.EndRequest();
+        }
+    }
+
+    private async Task UpdateStatusAsync(int bookingId, string? status)
+    {
+        if (string.IsNullOrWhiteSpace(status))
+            return;
+
+        Feedback.BeginRequest();
+        try
+        {
+            var response = await Http.PatchAsJsonAsync(
+                $"api/bookings/{bookingId}/status",
+                new { Status = status });
+
+            if (!response.IsSuccessStatusCode)
+            {
+                error = "Could not update the booking status.";
+                Feedback.ShowError(error);
+                return;
+            }
+
+            Feedback.ShowSuccess($"Booking #{bookingId} changed to {status}.");
+        }
+        catch (HttpRequestException)
+        {
+            error = "Could not connect to the booking service.";
+            Feedback.ShowError(error);
+        }
+        finally
+        {
+            Feedback.EndRequest();
+        }
+
+        await LoadDataAsync();
+    }
+
+    private async Task DeleteHotelAsync(int hotelId)
+    {
+        Feedback.BeginRequest();
+        try
+        {
+            var response = await Http.DeleteAsync($"api/hotels/{hotelId}");
+            if (!response.IsSuccessStatusCode)
+            {
+                error = "Could not delete the hotel.";
+                Feedback.ShowError(error);
+                return;
+            }
+
+            Feedback.ShowSuccess($"Hotel #{hotelId} deleted.");
+        }
+        catch (HttpRequestException)
+        {
+            error = "Could not connect to the hotels service.";
+            Feedback.ShowError(error);
+        }
+        finally
+        {
+            Feedback.EndRequest();
+        }
+
+        await LoadDataAsync();
+    }
+}

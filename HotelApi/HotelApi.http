@@ -1,0 +1,57 @@
+@HotelApi_HostAddress = http://localhost:5293
+@adminEmail = admin@hotels.ng
+@adminPassword = Admin123!
+
+### OpenAPI document
+GET {{HotelApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+### List hotels
+GET {{HotelApi_HostAddress}}/api/hotels
+Accept: application/json
+
+### Filter hotels
+GET {{HotelApi_HostAddress}}/api/hotels?city=Lagos&maxPrice=250000&sort=cheap
+Accept: application/json
+
+### Get hotel
+GET {{HotelApi_HostAddress}}/api/hotels/1
+Accept: application/json
+
+### Register customer
+POST {{HotelApi_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test Customer",
+  "email": "customer@example.com",
+  "password": "Customer123!"
+}
+
+### Login administrator
+# @name adminLogin
+POST {{HotelApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}"
+}
+
+### Admin dashboard statistics
+GET {{HotelApi_HostAddress}}/api/admin/stats
+Accept: application/json
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Create booking
+POST {{HotelApi_HostAddress}}/api/bookings
+Content-Type: application/json
+
+{
+  "hotelId": 1,
+  "guestName": "Test Customer",
+  "guestEmail": "customer@example.com",
+  "guestPhone": "+2348000000000",
+  "checkIn": "2026-12-20",
+  "checkOut": "2026-12-23"
+}
