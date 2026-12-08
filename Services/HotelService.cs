@@ -78,4 +78,10 @@ public class HotelService
 
         return (matchingHotels, matchingLocations);
     }
+
+    public Hotel? GetHotelById(int id) =>
+    _hotels.FirstOrDefault(h => h.Id == id);
+
+public List<Hotel> GetNearbyHotels(string city, int excludeId) =>
+    _hotels.Where(h => h.City == city && h.Id != excludeId).Take(4).ToList();
 }

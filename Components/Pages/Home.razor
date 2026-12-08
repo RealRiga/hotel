@@ -1,5 +1,4 @@
 @page "/"
-@rendermode InteractiveServer
 
 <HeroSearch />
 
@@ -28,7 +27,7 @@
     <div class="grid-3">
         @foreach (var deal in topDeals)
         {
-            <DealCard Deal="deal" />
+            <DealCard Deal="deal" HotelId="@GetDealHotelId(deal.Name)" />
         }
     </div>
 </section>
@@ -88,4 +87,15 @@
         new("Owerri", 221, "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600"),
         new("Uyo", 228, "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600")
     ];
+
+    private static int GetDealHotelId(string name) => name switch
+    {
+        "Florence Hotel and Suites" => 12,
+        "The Corinthia Villa Hotel" => 9,
+        "Luxol Homes & Suites" => 4,
+        "Delta Continental Hotel" => 5,
+        "White Stone Hotel and Resort" => 13,
+        "Wavecrest Beach Resort" => 7,
+        _ => 1
+    };
 }

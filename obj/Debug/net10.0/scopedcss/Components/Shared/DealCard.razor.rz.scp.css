@@ -1,3 +1,9 @@
+.deal-link[b-esu09zrsz9] {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
 .deal-card[b-esu09zrsz9] {
     border: 1px solid var(--border);
     border-radius: 6px;

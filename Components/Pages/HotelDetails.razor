@@ -1,0 +1,235 @@
+@page "/hotel/{Id:int}"
+@inject HotelService HotelService
+@inject NavigationManager Nav
+
+@if (hotel is null)
+{
+    <section class="container" style="padding: 64px 16px; text-align: center;">
+        <h1>Hotel not found</h1>
+        <p style="margin: 12px 0;">We couldn't find the hotel you're looking for.</p>
+        <a href="/hotels" style="color: var(--primary); font-weight: 700;">Browse all hotels</a>
+    </section>
+}
+else
+{
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb-inner">
+            <div>
+                <a href="/">Home</a> &rsaquo;
+                <a href="/hotels?city=@hotel.City">@hotel.City hotels</a> &rsaquo;
+                <span>@hotel.Name</span>
+            </div>
+            <a href="/hotels?city=@hotel.City" class="view-recommended">View top recommended Hotels in @hotel.City</a>
+        </div>
+    </div>
+
+    <section class="container detail-header">
+        <div>
+            <h1>@hotel.Name</h1>
+            <p class="detail-address"><i class="fa-solid fa-location-dot"></i> @hotel.Area</p>
+        </div>
+
+        <div class="detail-score">
+            <span class="score-box">@hotel.ReviewScore.ToString("0.0")</span>
+            <div>
+                <strong>@(hotel.ReviewScore >= 8.5 ? "Excellent" : hotel.ReviewScore >= 8.0 ? "Very Good" : "Good")</strong>
+                <small>Based on 66 Guest Reviews</small>
+            </div>
+        </div>
+    </section>
+
+    <div class="container gallery-strip">
+        <img src="@hotel.ImageUrl" alt="@hotel.Name" />
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600" alt="Room interior" />
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600" alt="Hotel exterior" />
+        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600" alt="Swimming pool" />
+    </div>
+
+    <section class="container detail-grid">
+        <div class="detail-left">
+            <h2>Information about @hotel.Name</h2>
+
+            <div class="facilities-grid">
+                <div class="facility"><i class="fa-solid fa-bolt"></i><span>24 Electricity</span></div>
+                <div class="facility"><i class="fa-solid fa-martini-glass"></i><span>Bar/lounge</span></div>
+                <div class="facility"><i class="fa-solid fa-car"></i><span>Car Rental</span></div>
+                <div class="facility"><i class="fa-solid fa-video"></i><span>CCTV Camera</span></div>
+                <div class="facility"><i class="fa-solid fa-tv"></i><span>DStv</span></div>
+                <div class="facility"><i class="fa-solid fa-building"></i><span>Event Hall</span></div>
+                <div class="facility"><i class="fa-solid fa-dumbbell"></i><span>Gym</span></div>
+                <div class="facility"><i class="fa-solid fa-shirt"></i><span>Laundry</span></div>
+            </div>
+
+            <div class="stats-bar">
+                <div><small>Hotel Type</small><strong>hotel</strong></div>
+                <div><small>Starting Rate</small><strong>₦@hotel.PricePerNight.ToString("N0") / night</strong></div>
+                <div><small>City</small><strong>@hotel.City</strong></div>
+            </div>
+
+            <p class="likes-line">
+                <i class="fa-solid fa-thumbs-up"></i> @hotel.LikesCount.ToString("N0") People liked this hotel
+            </p>
+
+            <div class="description-block">
+                <p>
+                    <strong>@hotel.Name</strong> is a top-rated hotel located at @hotel.Area.
+                    Each guest room has a bathroom en suite, air-conditioner, LCD television, free Wi-Fi, and 24-hour power supply.
+                    Guests enjoy on-site dining, swimming pool access, fitness centre, and airport pickup on request.
+                </p>
+
+                <h3>Hotel Policies</h3>
+                <ul>
+                    <li><strong>Check In:</strong> From 12:00pm</li>
+                    <li><strong>Check Out:</strong> By 12:00pm</li>
+                    <li><strong>Pets:</strong> Not allowed</li>
+                    <li><strong>Payment:</strong> Cash, Card (Visa or MasterCard)</li>
+                </ul>
+            </div>
+        </div>
+
+        <aside class="detail-right">
+            <div class="inquiry-card">
+                <p class="inquiry-price">₦@hotel.PricePerNight.ToString("N0") <span>/ night</span></p>
+                <h3>Book or get cheaper prices in @hotel.City</h3>
+                <p class="inquiry-sub">A travel expert will call in 3 minutes. Enter your details below.</p>
+
+                <input type="text" placeholder="Full Name" @bind="guestName" />
+                <input type="email" placeholder="Email Address" @bind="guestEmail" />
+                <input type="tel" placeholder="Phone Number" @bind="guestPhone" />
+
+                <button type="button" class="inquiry-btn" @onclick="SubmitInquiry">
+                    BOOK / SEND CHEAPER PRICES
+                </button>
+
+                @if (!string.IsNullOrWhiteSpace(inquiryStatus))
+                {
+                    <p class="inquiry-status">@inquiryStatus</p>
+                }
+            </div>
+        </aside>
+    </section>
+
+    <section class="container detail-section">
+        <h2>Frequently asked questions about @hotel.Name</h2>
+        <div class="faq-layout">
+            <div class="faq-form">
+                <h3>Ask a question about @hotel.Name</h3>
+                <p>Typically responds within 24 hours</p>
+                <input type="text" placeholder="Name" @bind="faqName" />
+                <input type="email" placeholder="Email Address" @bind="faqEmail" />
+                <textarea rows="3" placeholder="Message" @bind="faqMessage"></textarea>
+                <button type="button" @onclick="SubmitFaq">Submit</button>
+                @if (!string.IsNullOrWhiteSpace(faqStatus))
+                {
+                    <p class="inquiry-status">@faqStatus</p>
+                }
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <strong>Does @hotel.Name offer free Wi-Fi?</strong>
+                    <p>Yes. It offers free Wi-Fi across all rooms and public areas.</p>
+                </div>
+                <div class="faq-item">
+                    <strong>Does @hotel.Name have a swimming pool?</strong>
+                    <p>Yes. It has a swimming pool available for guests.</p>
+                </div>
+                <div class="faq-item">
+                    <strong>Is there a fitness centre/gym at @hotel.Name?</strong>
+                    <p>Yes. It has a fitness centre/gym.</p>
+                </div>
+                <div class="faq-item">
+                    <strong>Does @hotel.Name have a restaurant?</strong>
+                    <p>Yes. It has a restaurant on-site with local and continental dishes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container detail-section">
+        <div class="reviews-header">
+            <h2>Reviews of @hotel.Name</h2>
+            <span class="score-box">@hotel.ReviewScore.ToString("0.0") / 10</span>
+        </div>
+
+        <div class="review-item">
+            <strong>Beautiful stay</strong>
+            <small>by Miss. Mercy</small>
+            <p>@hotel.Name has always been a great place with awesome customer service, nice meals, and constant power supply.</p>
+        </div>
+        <div class="review-item">
+            <strong>Nice Stay</strong>
+            <small>by Mr. Timothy</small>
+            <p>Very comfortable rooms, helpful staff, and smooth check-in. Looking forward to coming back.</p>
+        </div>
+    </section>
+
+    @if (nearbyHotels.Count > 0)
+    {
+        <section class="container detail-section">
+            <div class="nearby-header">
+                <h2>Nearby Hotels to @hotel.Name</h2>
+                <a href="/hotels?city=@hotel.City">View other hotels in @hotel.City</a>
+            </div>
+            <div class="nearby-grid">
+                @foreach (var nearby in nearbyHotels)
+                {
+                    <a href="/hotel/@nearby.Id" class="nearby-card">
+                        <img src="@nearby.ImageUrl" alt="@nearby.Name" />
+                        <div class="nearby-body">
+                            <h4>@nearby.Name</h4>
+                            <p>@nearby.Area</p>
+                            <div class="nearby-footer">
+                                <strong>₦@nearby.PricePerNight.ToString("N0")</strong>
+                                <span class="nearby-btn">Book Now</span>
+                            </div>
+                        </div>
+                    </a>
+                }
+            </div>
+        </section>
+    }
+
+    <AppPromoBanner />
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+    private Hotel? hotel;
+    private List<Hotel> nearbyHotels = [];
+
+    private string guestName = "";
+    private string guestEmail = "";
+    private string guestPhone = "";
+    private string inquiryStatus = "";
+
+    private string faqName = "";
+    private string faqEmail = "";
+    private string faqMessage = "";
+    private string faqStatus = "";
+
+    protected override void OnParametersSet()
+    {
+        hotel = HotelService.GetHotelById(Id);
+        nearbyHotels = hotel is not null
+            ? HotelService.GetNearbyHotels(hotel.City, hotel.Id)
+            : [];
+        inquiryStatus = "";
+        faqStatus = "";
+    }
+
+    private void SubmitInquiry()
+    {
+        inquiryStatus = string.IsNullOrWhiteSpace(guestName) || string.IsNullOrWhiteSpace(guestPhone)
+            ? "Please enter your name and phone number."
+            : $"Request received for {hotel?.Name}! Our team will reach out to {guestName} shortly.";
+    }
+
+    private void SubmitFaq()
+    {
+        faqStatus = string.IsNullOrWhiteSpace(faqMessage)
+            ? "Please enter your question."
+            : "Question submitted! You'll receive a response within 24 hours.";
+        faqMessage = "";
+    }
+}
