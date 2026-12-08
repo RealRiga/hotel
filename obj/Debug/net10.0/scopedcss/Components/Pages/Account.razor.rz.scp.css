@@ -1,0 +1,117 @@
+.auth-section[b-nwos22cvfa] {
+    padding: 56px 16px;
+    display: flex;
+    justify-content: center;
+}
+
+.auth-card[b-nwos22cvfa] {
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.auth-card h1[b-nwos22cvfa] {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.auth-sub[b-nwos22cvfa] {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.auth-card label[b-nwos22cvfa] {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    margin-top: 12px;
+}
+
+.auth-card input[b-nwos22cvfa] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+
+.auth-error[b-nwos22cvfa] {
+    color: #d92d20;
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
+.auth-submit[b-nwos22cvfa] {
+    width: 100%;
+    margin-top: 20px;
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.auth-submit:hover[b-nwos22cvfa] {
+    background: var(--primary-dark);
+}
+
+.auth-divider[b-nwos22cvfa] {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+.auth-divider[b-nwos22cvfa]::before,
+.auth-divider[b-nwos22cvfa]::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.google-btn[b-nwos22cvfa] {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #ffffff;
+    color: var(--text-dark);
+    border: 1px solid #d0d5dd;
+    padding: 11px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.google-btn:hover[b-nwos22cvfa] {
+    background: #f8fafc;
+}
+
+.auth-toggle[b-nwos22cvfa] {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.auth-toggle a[b-nwos22cvfa] {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}

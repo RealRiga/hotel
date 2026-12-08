@@ -1,3 +1,7 @@
+@rendermode InteractiveServer
+@inject AuthService Auth
+@implements IDisposable
+
 <header class="navbar">
     <div class="container navbar-inner">
         <a href="/" class="brand">hotels<span>.ng</span></a>
@@ -21,11 +25,59 @@
                 <i class="fa-solid fa-caret-down"></i>
             </div>
 
-            <a href="/account" class="account-btn">
-                <i class="fa-solid fa-circle-user"></i>
-                <span>Account</span>
-                <i class="fa-solid fa-caret-down"></i>
-            </a>
+            <div class="account-wrapper">
+                <button type="button" class="account-btn" @onclick="ToggleMenu">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <span>@(Auth.IsLoggedIn ? Auth.UserName : "Account")</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                </button>
+
+                @if (showMenu)
+                {
+                    <div class="account-dropdown">
+                        @if (!Auth.IsLoggedIn)
+                        {
+                            <a href="/account" class="dropdown-signin-btn" @onclick="CloseMenu">Sign in</a>
+                            <p class="dropdown-signup">
+                                New here? <a href="/account?mode=signup" @onclick="CloseMenu">Sign up</a>
+                            </p>
+                        }
+                        else
+                        {
+                            <p class="dropdown-user">Signed in as <strong>@Auth.UserName</strong></p>
+                            <button type="button" class="dropdown-signout-btn" @onclick="HandleSignOut">
+                                Sign out
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
         </nav>
     </div>
 </header>
+
+@code {
+    private bool showMenu = false;
+
+    protected override void OnInitialized()
+    {
+        Auth.OnChange += HandleAuthChanged;
+    }
+
+    private void HandleAuthChanged() => InvokeAsync(StateHasChanged);
+
+    private void ToggleMenu() => showMenu = !showMenu;
+
+    private void CloseMenu() => showMenu = false;
+
+    private void HandleSignOut()
+    {
+        Auth.SignOut();
+        showMenu = false;
+    }
+
+    public void Dispose()
+    {
+        Auth.OnChange -= HandleAuthChanged;
+    }
+}

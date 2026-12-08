@@ -77,13 +77,79 @@
     font-weight: 600;
 }
 
+.account-wrapper[b-s36cagkvy4] {
+    position: relative;
+}
+
 .account-btn[b-s36cagkvy4] {
     display: flex;
     align-items: center;
     gap: 6px;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.account-dropdown[b-s36cagkvy4] {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 220px;
+    background: #ffffff;
+    color: var(--text-dark);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+    padding: 16px;
+    z-index: 300;
+    text-align: center;
+}
+
+.dropdown-signin-btn[b-s36cagkvy4] {
+    display: block;
+    width: 100%;
+    background: var(--primary);
     color: #ffffff;
     text-decoration: none;
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.dropdown-signin-btn:hover[b-s36cagkvy4] {
+    background: var(--primary-dark);
+}
+
+.dropdown-signup[b-s36cagkvy4] {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.dropdown-signup a[b-s36cagkvy4] {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.dropdown-user[b-s36cagkvy4] {
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    color: var(--text-muted);
+}
+
+.dropdown-signout-btn[b-s36cagkvy4] {
+    width: 100%;
+    background: #f2f4f7;
+    color: var(--text-dark);
+    border: 1px solid var(--border);
+    padding: 8px;
+    border-radius: 4px;
     font-weight: 600;
+    cursor: pointer;
 }
 
 @media (max-width: 768px) {

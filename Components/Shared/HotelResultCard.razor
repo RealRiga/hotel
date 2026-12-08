@@ -1,0 +1,60 @@
+<div class="result-card">
+    <div class="result-img">
+        <img src="@Hotel.ImageUrl" alt="@Hotel.Name" />
+        <span class="type-badge">Hotel</span>
+        <span class="save-badge">@Hotel.Rating</span>
+        <span class="likes-bar"><i class="fa-solid fa-thumbs-up"></i> @Hotel.LikesCount.ToString("N0") people like this hotel</span>
+    </div>
+
+    <div class="result-info">
+        <div>
+            <h3>@Hotel.Name</h3>
+            <p class="result-area">@Hotel.Area</p>
+            <p class="review-quote">
+                <i class="fa-solid fa-circle-user"></i>
+                <span>
+                    <em>"Everything was perfect, the rooms were really spacious and comfortable..."</em>
+                    <small>- Anonymous</small>
+                </span>
+            </p>
+        </div>
+
+        <div class="amenities-row">
+            @foreach (var amenity in Hotel.Amenities ?? [])
+            {
+                <div class="amenity-item">
+                    <i class="@GetAmenityIcon(amenity)"></i>
+                    <span>@amenity</span>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="result-price-col">
+        <div class="price-block">
+            <span class="old-price">₦@((Hotel.PricePerNight + 20000).ToString("N0"))</span>
+            <strong>₦@Hotel.PricePerNight.ToString("N0")</strong>
+            <small>avg/night</small>
+        </div>
+        <div class="score-block">
+            <span class="score-badge">@Hotel.ReviewScore.ToString("0.0") - @(Hotel.ReviewScore >= 8.0 ? "Excellent" : "Very Good")</span>
+            <small class="review-count">From 23 reviews</small>
+        </div>
+        <button class="book-now-btn" @onclick="() => OnBook.InvokeAsync(Hotel)">Book Now</button>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Hotel Hotel { get; set; } = default!;
+    [Parameter] public EventCallback<Hotel> OnBook { get; set; }
+
+    private static string GetAmenityIcon(string amenity) => amenity switch
+    {
+        "Bar" => "fa-solid fa-martini-glass",
+        "Pool" => "fa-solid fa-person-swimming",
+        "Restaurant" => "fa-solid fa-utensils",
+        "Internet" => "fa-solid fa-wifi",
+        "Gym" => "fa-solid fa-dumbbell",
+        _ => "fa-solid fa-check"
+    };
+}

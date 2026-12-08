@@ -1,3 +1,6 @@
+@inject HotelService HotelService
+@inject NavigationManager Nav
+
 <section class="hero">
     <div class="container hero-content">
         <h1>Find and book hotels in Nigeria.</h1>
@@ -16,20 +19,48 @@
             </button>
         </div>
 
-        <div class="search-box">
-            <input type="text"
-                   placeholder="@(activeTab == "ai" ? "Describe your ideal hotel (e.g. quiet pool in Lekki)..." : "Search for a city or particular hotel")"
-                   @bind="searchQuery" />
+                <div class="search-box">
+            <div class="search-input-wrap">
+                <input type="text"
+                       placeholder="@(activeTab == "ai" ? "Describe your ideal hotel (e.g. quiet pool in Lekki)..." : "Search for a city or particular hotel")"
+                       @bind="searchQuery"
+                       @bind:event="oninput"
+                       @bind:after="UpdateSuggestions" />
+
+                @if (suggestedHotels.Count > 0 || suggestedLocations.Count > 0)
+                {
+                    <div class="suggestions-dropdown">
+                        @if (suggestedHotels.Count > 0)
+                        {
+                            <div class="suggestion-group">Hotels</div>
+                            @foreach (var hotel in suggestedHotels)
+                            {
+                                <button type="button" class="suggestion-item" @onclick="() => SelectSuggestion(hotel.Name)">
+                                    @hotel.Name
+                                </button>
+                            }
+                        }
+
+                        @if (suggestedLocations.Count > 0)
+                        {
+                            <div class="suggestion-group">Locations</div>
+                            @foreach (var loc in suggestedLocations)
+                            {
+                                <button type="button" class="suggestion-item" @onclick="() => SelectSuggestion(loc)">
+                                    @loc
+                                </button>
+                            }
+                        }
+                    </div>
+                }
+            </div>
+
             <input type="date" @bind="checkIn" />
             <input type="date" @bind="checkOut" />
 
             <button class="btn-search" @onclick="HandleSearch">Find Hotels</button>
         </div>
     </div>
-    @if (!string.IsNullOrWhiteSpace(searchFeedback))
-    {
-        <p class="search-feedback">@searchFeedback</p>
-    }
 </div>
 
 @code {
@@ -37,12 +68,28 @@
     private string searchQuery = "";
     private DateTime checkIn = DateTime.Today;
     private DateTime checkOut = DateTime.Today.AddDays(1);
-    private string searchFeedback = "";
+
+    private List<Hotel> suggestedHotels = [];
+    private List<string> suggestedLocations = [];
+
+    private void UpdateSuggestions()
+    {
+        (suggestedHotels, suggestedLocations) = HotelService.GetSuggestions(searchQuery);
+    }
+
+    private void SelectSuggestion(string value)
+    {
+        searchQuery = value;
+        suggestedHotels = [];
+        suggestedLocations = [];
+        Nav.NavigateTo($"/hotels?city={Uri.EscapeDataString(value)}");
+    }
 
     private void HandleSearch()
     {
-        searchFeedback = string.IsNullOrWhiteSpace(searchQuery) 
-        ? "Please enter a city or hotel name." 
-        : $"Searching hotels in \"{searchQuery}\" from {checkIn:MMM dd} to {checkOut:MMM dd}...";
+        suggestedHotels = [];
+        suggestedLocations = [];
+        var query = string.IsNullOrWhiteSpace(searchQuery) ? "" : $"?city={Uri.EscapeDataString(searchQuery)}";
+        Nav.NavigateTo($"/hotels{query}");
     }
 }

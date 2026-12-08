@@ -42,5 +42,8 @@
 /home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/hotel.genruntimeconfig.cache
 /home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/ref/hotel.dll
 /home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/8ymt8oang9-{0}-pv3y4fyh3y-pv3y4fyh3y.gz
-/home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/7vnh3sgr7h-{0}-7jhlb26zv0-7jhlb26zv0.gz
-/home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/od60eznpm8-{0}-7jhlb26zv0-7jhlb26zv0.gz
+/home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/scopedcss/Components/Pages/Hotels.razor.rz.scp.css
+/home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/scopedcss/Components/Shared/HotelResultCard.razor.rz.scp.css
+/home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/scopedcss/Components/Pages/Account.razor.rz.scp.css
+/home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/7vnh3sgr7h-{0}-zc2r29o7eh-zc2r29o7eh.gz
+/home/realriga/development/me/Dotnet/hotel/obj/Debug/net10.0/compressed/od60eznpm8-{0}-zc2r29o7eh-zc2r29o7eh.gz

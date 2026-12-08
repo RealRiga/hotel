@@ -1,0 +1,238 @@
+@page "/hotels"
+@rendermode InteractiveServer
+@inject HotelService HotelService
+@inject NavigationManager Nav
+
+<div class="top-search-bar">
+    <div class="container top-search-inner">
+        <input type="text" placeholder="Search for a city or particular hotel" @bind="searchInput" />
+        <input type="date" @bind="checkIn" />
+        <button class="btn-find" @onclick="RunSearch">Find Hotels</button>
+    </div>
+</div>
+
+<section class="container search-layout">
+    @if (showMobileFilters)
+    {
+        <div class="sidebar-backdrop" @onclick="() => showMobileFilters = false"></div>
+    }
+
+    <aside class="filters-sidebar @(showMobileFilters ? "open" : "")">
+        <div class="mobile-drawer-header">
+            <strong>Filters</strong>
+            <button type="button" class="drawer-close" @onclick="() => showMobileFilters = false">&times;</button>
+        </div>
+        <div class="rate-alert-card">
+            <p>Stay updated with our latest rates</p>
+            <div class="rate-alert-form">
+                <input type="email" placeholder="Enter email address" @bind="alertEmail" />
+                <button @onclick="SubscribeAlert">Subscribe</button>
+            </div>
+        </div>
+
+        <div class="filter-box">
+            <div class="filter-header">
+                <i class="fa-solid fa-filter"></i> Search Filters
+            </div>
+
+            <div class="filter-section">
+                <p class="filter-title">What is your budget per night?</p>
+                <div class="budget-labels">
+                    <span>From ₦0</span>
+                    <span>To ₦@maxBudget.ToString("N0")</span>
+                </div>
+                <input type="range" min="30000" max="500000" step="10000"
+                       @bind="maxBudget" @bind:event="oninput" class="budget-slider" />
+                <button class="btn-refine" @onclick="ApplyFilters">Refine Search</button>
+            </div>
+
+            <div class="filter-section">
+                <p class="filter-title">Price per night</p>
+                <label class="budget-radio">
+                    <input type="radio" name="budget" checked="@(maxBudget == 60000)" @onchange="() => SetBudget(60000)" />
+                    <span>₦0 - ₦60,000 per night</span>
+                </label>
+                <label class="budget-radio">
+                    <input type="radio" name="budget" checked="@(maxBudget == 100000)" @onchange="() => SetBudget(100000)" />
+                    <span>Up to ₦100,000 per night</span>
+                </label>
+                <label class="budget-radio">
+                    <input type="radio" name="budget" checked="@(maxBudget == 150000)" @onchange="() => SetBudget(150000)" />
+                    <span>Up to ₦150,000 per night</span>
+                </label>
+                <label class="budget-radio">
+                    <input type="radio" name="budget" checked="@(maxBudget == 500000)" @onchange="() => SetBudget(500000)" />
+                    <span>All prices (up to ₦500,000+)</span>
+                </label>
+                <button class="btn-refine" style="margin-top: 10px;" @onclick="ApplyFilters">Refine Search</button>
+            </div>
+
+            <div class="filter-section">
+                <p class="filter-title">Only show hotels with amenities</p>
+                @foreach (var amenity in availableAmenities)
+                {
+                    <label class="amenity-check">
+                        <span class="amenity-icon-box"><i class="@GetAmenityIcon(amenity.Key)"></i></span>
+                        <span>@amenity.Label</span>
+                        <input type="checkbox"
+                               checked="@selectedAmenities.Contains(amenity.Key)"
+                               @onchange="() => ToggleAmenity(amenity.Key)" />
+                    </label>
+                }
+            </div>
+        </div>
+    </aside>
+
+    <div class="results-main">
+        <div class="results-top-row">
+            <div>
+                <h1 class="results-heading">
+                    @results.Count Hotel@(results.Count == 1 ? "" : "s") found @(string.IsNullOrWhiteSpace(City) ? "in Nigeria" : $"searching for \"{City}\"")
+                </h1>
+                <p class="results-sub">
+                    Select &amp; book from @results.Count search result@(results.Count == 1 ? "" : "s") @(string.IsNullOrWhiteSpace(City) ? "" : $"matching \"{City}\"")
+                    @if (!string.IsNullOrWhiteSpace(City))
+                    {
+                        <span> · <a href="/hotels">Show all hotels</a></span>
+                    }
+                </p>
+            </div>
+            <button type="button" class="mobile-filter-btn" @onclick="() => showMobileFilters = true">
+                <i class="fa-solid fa-sliders"></i> Filters
+            </button>
+        </div>
+
+        <div class="sort-tabs">
+            <button class="@(sortBy == "top" ? "active" : "")" @onclick='() => SetSort("top")'>Our Top Picks</button>
+            <button class="@(sortBy == "luxury" ? "active" : "")" @onclick='() => SetSort("luxury")'>Luxury Hotels</button>
+            <button class="@(sortBy == "cheap" ? "active" : "")" @onclick='() => SetSort("cheap")'>Cheap Hotels</button>
+            <button class="@(sortBy == "best" ? "active" : "")" @onclick='() => SetSort("best")'>Best Hotels</button>
+            <button class="@(sortBy == "popular" ? "active" : "")" @onclick='() => SetSort("popular")'>Most Popular</button>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(bookingMessage))
+        {
+            <div class="booking-toast">@bookingMessage</div>
+        }
+
+        @if (results.Count == 0)
+        {
+            <div class="empty-results">
+                <p>No hotels matched your filters. Try increasing your budget or <a href="/hotels">resetting filters</a>.</p>
+            </div>
+        }
+        else
+        {
+            @foreach (var hotel in results)
+            {
+                <HotelResultCard Hotel="hotel" OnBook="HandleBook" />
+            }
+        }
+
+        <div class="inline-deals-bar">
+            <div class="inline-deals-text">
+                <i class="fa-solid fa-lock"></i>
+                <div>
+                    <strong>SPECIAL HOTEL DEALS AND OFFERS</strong>
+                    <span>Receive email when prices drop in nearby location</span>
+                </div>
+            </div>
+            <div class="inline-deals-form">
+                <input type="email" placeholder="Enter your email address" @bind="alertEmail" />
+                <button @onclick="SubscribeAlert">Unlock</button>
+            </div>
+        </div>
+
+        <div class="results-pagination">
+            <span>Showing Results 1 - @results.Count of @results.Count</span>
+            <div class="page-buttons">
+                <button disabled>Previous</button>
+                <button class="active">1</button>
+                <button disabled>Next Page</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<AppPromoBanner />
+
+@code {
+    [SupplyParameterFromQuery]
+    public string? City { get; set; }
+
+    private string searchInput = "";
+    private DateTime checkIn = DateTime.Today;
+    private string alertEmail = "";
+    private decimal maxBudget = 500000;
+    private string sortBy = "top";
+    private string bookingMessage = "";
+    private bool showMobileFilters = false;
+
+    private readonly List<(string Key, string Label)> availableAmenities =
+    [
+        ("Bar", "Bar and Lounge"),
+        ("Pool", "Swimming Pool"),
+        ("Restaurant", "Restaurant(s)"),
+        ("Internet", "Wireless Internet"),
+        ("Gym", "Gym")
+    ];
+    private List<string> selectedAmenities = [];
+    private List<Hotel> results = [];
+
+    private static string GetAmenityIcon(string key) => key switch
+    {
+        "Bar" => "fa-solid fa-martini-glass",
+        "Pool" => "fa-solid fa-person-swimming",
+        "Restaurant" => "fa-solid fa-utensils",
+        "Internet" => "fa-solid fa-wifi",
+        "Gym" => "fa-solid fa-dumbbell",
+        _ => "fa-solid fa-check"
+    };
+
+    private void SetBudget(decimal value)
+    {
+        maxBudget = value;
+        ApplyFilters();
+    }
+
+    protected override void OnParametersSet()
+    {
+        searchInput = City ?? "";
+        ApplyFilters();
+    }
+
+    private void RunSearch()
+    {
+        var query = string.IsNullOrWhiteSpace(searchInput) ? "" : $"?city={Uri.EscapeDataString(searchInput)}";
+        Nav.NavigateTo($"/hotels{query}");
+    }
+
+    private void ToggleAmenity(string amenity)
+    {
+        if (!selectedAmenities.Remove(amenity))
+            selectedAmenities.Add(amenity);
+
+        ApplyFilters();
+    }
+
+    private void SetSort(string sort)
+    {
+        sortBy = sort;
+        ApplyFilters();
+    }
+
+    private void ApplyFilters()
+    {
+        results = HotelService.FilterHotels(City, maxBudget, selectedAmenities, sortBy);
+    }
+
+    private void HandleBook(Hotel hotel)
+    {
+        bookingMessage = $"Selected {hotel.Name} (₦{hotel.PricePerNight:N0}/night)! Next step: Booking Checkout.";
+    }
+
+    private void SubscribeAlert()
+    {
+        alertEmail = "";
+    }
+}
