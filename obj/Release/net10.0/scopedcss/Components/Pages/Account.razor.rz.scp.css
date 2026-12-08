@@ -42,6 +42,31 @@
     font-size: 0.95rem;
 }
 
+.password-field[b-nwos22cvfa] {
+    position: relative;
+}
+
+.password-field input[b-nwos22cvfa] {
+    padding-right: 40px;
+}
+
+.password-toggle[b-nwos22cvfa] {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.95rem;
+    padding: 4px;
+}
+
+.password-toggle:hover[b-nwos22cvfa] {
+    color: var(--primary);
+}
+
 .auth-error[b-nwos22cvfa] {
     color: #d92d20;
     font-size: 0.85rem;

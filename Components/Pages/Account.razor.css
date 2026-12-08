@@ -42,6 +42,31 @@
     font-size: 0.95rem;
 }
 
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 40px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.95rem;
+    padding: 4px;
+}
+
+.password-toggle:hover {
+    color: var(--primary);
+}
+
 .auth-error {
     color: #d92d20;
     font-size: 0.85rem;
