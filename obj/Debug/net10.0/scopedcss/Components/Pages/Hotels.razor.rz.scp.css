@@ -33,10 +33,28 @@
 }
 
 .top-search-inner input[type="text"][b-s9qpvjlya7] {
-    flex: 1 1 280px;
+    width: 100%;
     padding: 10px 14px;
     border: 1px solid var(--border);
     border-radius: 4px;
+}
+
+.top-search-input[b-s9qpvjlya7] {
+    position: relative;
+    flex: 1 1 280px;
+}
+
+.top-search-input > i[b-s9qpvjlya7] {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    z-index: 2;
+}
+
+.top-search-input input[type="text"][b-s9qpvjlya7] {
+    padding-left: 38px;
 }
 
 .area-filter-row[b-s9qpvjlya7] {

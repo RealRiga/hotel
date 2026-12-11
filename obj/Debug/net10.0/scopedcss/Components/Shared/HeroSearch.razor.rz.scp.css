@@ -67,6 +67,11 @@
     color: var(--text-dark);
 }
 
+.tab i[b-udf7hch5pd],
+.btn-search i[b-udf7hch5pd] {
+    margin-right: 6px;
+}
+
 .tab.active[b-udf7hch5pd] {
     background: #ffffff;
     color: var(--primary);
@@ -113,6 +118,17 @@
 
 .search-input-wrap input[b-udf7hch5pd] {
     width: 100%;
+    padding-left: 40px;
+}
+
+.search-field-icon[b-udf7hch5pd] {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    z-index: 2;
+    pointer-events: none;
 }
 
 .suggestions-dropdown[b-udf7hch5pd] {
